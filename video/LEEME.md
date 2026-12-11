@@ -46,6 +46,8 @@ la escena se alarga sola si la frase no cabe y la boca se mueve según el volume
 - Voces disponibles: `es_MX-ald-medium` (hombre), `es_AR-daniela-high` (mujer), `es_MX-claude-high`
   (mujer), `es_ES-sharvard-medium` (con `"hablante": 0` hombre, `1` mujer). Descárgalas con
   `bash voces/descargar.sh`.
+- `tono`: sube o baja la voz en semitonos (ej. `-2` más grave), sirve para que dos personajes con la
+  misma voz suenen distintos.
 - `velocidad`: más alto = habla más lento. Las caras tristes hablan un poco más lento solas.
 - Con `--musica cancion.mp3` sale además `nombre-con-musica.mp4`: la canción baja sola cuando
   hablan. `--musica-desde 30` parte la canción en el segundo 30; `--volumen-musica 0.35`.

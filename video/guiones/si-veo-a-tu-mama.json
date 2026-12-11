@@ -1,0 +1,45 @@
+{
+  "motor": "cine",
+  "titulo": "Si veo a tu mamá",
+  "marca": "",
+  "usuario": "",
+  "cancion": { "titulo": "Si Veo a Tu Mamá", "artista": "Bad Bunny", "hora": "1:14", "ampm": "a. m." },
+  "personajes": {
+    "el":    { "piel": "#d9a070", "pelo": "#2a1a12", "peinado": "rizado", "ropa": "#2c3e66", "interior": "#e8e8e8", "pantalon": "#1d2233", "corazon": "#7fc8ff" },
+    "amigo": { "piel": "#b07850", "pelo": "#0f0c0a", "peinado": "rizado", "ropa": "#c0392b", "interior": "#1b1b1b", "pantalon": "#22222c", "corazon": "#ffb347" },
+    "ex":    { "piel": "#f0c8a8", "pelo": "#6b3a1e", "peinado": "largo", "ropa": "#b9a3e3", "volantes": "#f1eaff", "pantalon": "#d9cff2", "corazon": "#ff6fa8", "pestanas": true, "aretes": true }
+  },
+  "voces": {
+    "el":    { "modelo": "es_MX-ald-medium", "velocidad": 1.05 },
+    "amigo": { "modelo": "es_MX-ald-medium", "velocidad": 0.95, "tono": -2.5 },
+    "ex":    { "modelo": "es_AR-daniela-high", "velocidad": 1.0 }
+  },
+  "autos": {
+    "nuevo": { "tipo": "convertible", "color": "#3a1f4d", "asientos": "#e9dcc6", "lugar": "miami", "conductor": "el", "copiloto": "amigo", "velocidad": 9 },
+    "viejo": { "tipo": "viejo", "color": "#8a6f5a", "asientos": "#cdbfa8", "lugar": "lluvia", "conductor": "el", "copiloto": "ex", "velocidad": 0 }
+  },
+  "escenas": [
+    { "dur": 3.0, "plano": "exterior", "texto": "" },
+    { "dur": 2.2, "plano": "reloj", "texto": "" },
+    { "dur": 2.6, "plano": "copiloto", "habla": "amigo", "texto": "¿por qué tomaste esta calle, hermano?", "caras": { "amigo": "sospecha", "el": "neutral" }, "miradas": { "amigo": "otro", "el": "camino" } },
+    { "dur": 2.4, "plano": "conductor", "habla": "el", "texto": "por nada. es más rápido.", "caras": { "el": "neutral" } },
+    { "dur": 2.6, "plano": "copiloto", "habla": "amigo", "texto": "es la calle de su mamá.", "caras": { "amigo": "triste" } },
+    { "dur": 2.6, "plano": "dos", "texto": "", "caras": { "el": "pensativo" }, "brillo": { "el": 0.35 } },
+
+    { "dur": 3.0, "auto": "viejo", "plano": "dos", "flashback": true, "transicion": "fundido",
+      "habla": "ex", "texto": "mi mamá dice que eres el único que la hace reír.", "caras": { "ex": "feliz", "el": "feliz" }, "miradas": { "ex": "otro", "el": "otro" }, "brillo": { "el": 0.6, "ex": 0.6 } },
+    { "dur": 3.0, "auto": "viejo", "plano": "conductor", "flashback": true,
+      "habla": "el", "texto": "dile que la voy a ir a ver todos los domingos.", "caras": { "el": "feliz" } },
+    { "dur": 2.8, "auto": "viejo", "plano": "copiloto", "flashback": true,
+      "habla": "ex", "texto": "más te vale. ya te quiere más que a mí.", "caras": { "ex": "risa" } },
+
+    { "dur": 2.6, "auto": "nuevo", "plano": "conductor", "transicion": "fundido", "habla": "el", "texto": "ayer la vi en el súper.",
+      "caras": { "el": "triste", "amigo": "neutral" }, "miradas": { "el": "camino", "amigo": "otro" }, "brillo": { "el": 0.3 } },
+    { "dur": 2.0, "plano": "copiloto", "habla": "amigo", "texto": "¿y qué te dijo?", "caras": { "amigo": "sorpresa" } },
+    { "dur": 3.4, "plano": "conductor", "habla": "el", "texto": "que todavía pregunta por mí.", "caras": { "el": "lagrimas" }, "brillo": { "el": 0.12 } },
+    { "dur": 2.4, "plano": "copiloto", "texto": "", "caras": { "amigo": "triste" }, "miradas": { "amigo": "lejos" } },
+    { "dur": 3.4, "plano": "trasero", "texto": "" },
+    { "dur": 5.0, "plano": "calle", "tarjeta": { "linea1": "uno no extraña solo a la persona.", "linea2": "extraña la familia que iba a tener.", "linea3": "" } },
+    { "dur": 3.6, "outro": true, "texto": "si veo a tu mamá" }
+  ]
+}

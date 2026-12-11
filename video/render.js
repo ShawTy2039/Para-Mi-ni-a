@@ -59,7 +59,7 @@ function generarVoz(texto, cfg, ritmo) {
   const modelo = path.join(raiz, 'voces', cfg.modelo + '.onnx');
   if (!fs.existsSync(modelo)) throw new Error(`No encuentro la voz ${modelo}`);
   const largo = ((cfg.velocidad ?? 1) * ritmo).toFixed(3);
-  const clave = crypto.createHash('md5').update([texto, cfg.modelo, cfg.hablante ?? '', largo].join('|')).digest('hex').slice(0, 12);
+  const clave = crypto.createHash('md5').update([texto, cfg.modelo, cfg.hablante ?? '', largo, cfg.tono ?? 0].join('|')).digest('hex').slice(0, 12);
   const wav = path.join(CACHE, clave + '.wav');
   if (!fs.existsSync(wav)) {
     const a = ['-m', 'piper', '-m', modelo, '-f', wav, '--length-scale', largo, '--sentence-silence', '0'];
@@ -68,7 +68,7 @@ function generarVoz(texto, cfg, ritmo) {
     if (r.status !== 0 || !fs.existsSync(wav)) throw new Error('piper falló: ' + r.stderr);
     // recorta silencio al inicio y al final
     const rec = wav.replace('.wav', '-r.wav');
-    spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', wav, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', rec]);
+    spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', wav, '-af', (cfg.tono ? `rubberband=pitch=${Math.pow(2, cfg.tono / 12).toFixed(4)},` : '') + 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', rec]);
     fs.renameSync(rec, wav);
   }
   return wav;
