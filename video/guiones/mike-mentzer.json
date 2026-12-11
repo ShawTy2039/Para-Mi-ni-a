@@ -1,0 +1,586 @@
+{
+  "motor": "cubo",
+  "titulo": "La historia de Mike Mentzer",
+  "musica_original": true,
+  "volumen_musica": 0.32,
+  "personajes": {
+    "mike": {
+      "piel": "#e6b38c",
+      "pelo": "#1e140e",
+      "peinado": "corto",
+      "bigote": true,
+      "camisa": "#7a3b2e",
+      "pantalon": "#3a3226",
+      "ojos": "#4a3220"
+    },
+    "rival": {
+      "piel": "#e9be98",
+      "pelo": "#5a3a22",
+      "peinado": "corto",
+      "camisa": "#2e4a7a",
+      "pantalon": "#2a2a32",
+      "escala": 1.06
+    },
+    "chico1": {
+      "piel": "#d9a070",
+      "pelo": "#1c1410",
+      "peinado": "corto",
+      "camisa": "#c0392b",
+      "pantalon": "#2b3a5c",
+      "escala": 1.05
+    },
+    "chico2": {
+      "piel": "#f0c8a0",
+      "pelo": "#c9963a",
+      "peinado": "rapado",
+      "camisa": "#27ae60",
+      "pantalon": "#3a3a46"
+    }
+  },
+  "voces": {
+    "narrador": {
+      "eleven": "nPczCjzI2devNBz1zQrb",
+      "velocidad": 0.96,
+      "estabilidad": 0.45,
+      "estilo": 0.4
+    },
+    "mike": {
+      "eleven": "onwK4e9ZLuTAKqWW03F9",
+      "estabilidad": 0.5,
+      "estilo": 0.35
+    },
+    "chico1": {
+      "eleven": "bIHbv24MWmeRgasZH58o",
+      "estilo": 0.5
+    }
+  },
+  "lugares": {
+    "pieza": {
+      "tipo": "pieza",
+      "cielo": "#9fb8d2",
+      "personajes": {
+        "mike": {
+          "x": 0,
+          "z": -1.0,
+          "rotY": 3.14159,
+          "pose": "computador"
+        }
+      }
+    },
+    "gym": {
+      "tipo": "gimnasio",
+      "cielo": "#26262b",
+      "letrero": "HEAVY DUTY",
+      "personajes": {
+        "mike": {
+          "x": -0.6,
+          "z": 0.4,
+          "pose": "curl"
+        },
+        "chico1": {
+          "x": 1.0,
+          "z": -0.3,
+          "rotY": -0.5
+        },
+        "chico2": {
+          "x": 2.0,
+          "z": -0.9,
+          "rotY": -0.6
+        }
+      }
+    },
+    "universo": {
+      "tipo": "escenario",
+      "cielo": "#100c16",
+      "texto": "MR. UNIVERSO",
+      "personajes": {
+        "mike": {
+          "x": 0,
+          "z": -1.0,
+          "pose": "biceps"
+        }
+      }
+    },
+    "olympia": {
+      "tipo": "escenario",
+      "cielo": "#0c0c16",
+      "texto": "OLYMPIA",
+      "colorTexto": "#e8e8f0",
+      "personajes": {
+        "mike": {
+          "x": -0.9,
+          "z": -1.0,
+          "pose": "biceps"
+        },
+        "rival": {
+          "x": 0.9,
+          "z": -1.0,
+          "pose": "biceps"
+        }
+      }
+    }
+  },
+  "escenas": [
+    {
+      "dur": 2.6,
+      "lugar": "universo",
+      "plano": "general",
+      "texto": "Fue el primero en lograr una puntuación perfecta…",
+      "habla": "narrador",
+      "seccion": "intro",
+      "flashes": true,
+      "caras": {
+        "mike": "orgulloso"
+      },
+      "musculo": {
+        "mike": 1
+      },
+      "sinPolera": {
+        "mike": true
+      },
+      "poses": {
+        "mike": "biceps"
+      }
+    },
+    {
+      "dur": 2.4,
+      "lugar": "universo",
+      "plano": "mike:medio",
+      "texto": "…y aun así, nunca le dieron el título más grande.",
+      "habla": "narrador",
+      "caras": {
+        "mike": "triste"
+      }
+    },
+    {
+      "dur": 2.6,
+      "lugar": "pieza",
+      "plano": "general",
+      "texto": "Esta es la historia de Mike Mentzer.",
+      "habla": "narrador",
+      "seccion": "triste",
+      "transicion": "fundido",
+      "cartel": "PENSILVANIA|1951",
+      "recuerdo": true,
+      "caras": {
+        "mike": "neutral"
+      },
+      "musculo": {
+        "mike": 0
+      },
+      "sinPolera": {
+        "mike": false
+      },
+      "poses": {
+        "mike": "computador"
+      }
+    },
+    {
+      "dur": 2.4,
+      "lugar": "pieza",
+      "plano": "mike",
+      "texto": "A los doce años empezó a levantar pesas.",
+      "habla": "narrador",
+      "recuerdo": true,
+      "caras": {
+        "mike": "feliz"
+      },
+      "angulo": 1.25
+    },
+    {
+      "dur": 2.4,
+      "lugar": "gym",
+      "plano": "general",
+      "texto": "Mientras todos entrenaban horas y horas… él pensaba distinto.",
+      "habla": "narrador",
+      "seccion": "lucha",
+      "transicion": "fundido",
+      "caras": {
+        "mike": "esfuerzo",
+        "chico1": "neutral",
+        "chico2": "neutral"
+      },
+      "poses": {
+        "mike": "curl"
+      },
+      "musculo": {
+        "mike": 0.4
+      }
+    },
+    {
+      "dur": 2.2,
+      "lugar": "gym",
+      "plano": "chico1",
+      "texto": "¿Ya te vas? Si llevas veinte minutos.",
+      "habla": "chico1",
+      "caras": {
+        "chico1": "burla",
+        "chico2": "feliz"
+      }
+    },
+    {
+      "dur": 2.4,
+      "lugar": "gym",
+      "plano": "mike",
+      "texto": "No se trata de entrenar más. Se trata de entrenar más duro.",
+      "habla": "mike",
+      "caras": {
+        "mike": "determinado"
+      },
+      "poses": {
+        "mike": "parado"
+      },
+      "ocultar": [
+        "chico1",
+        "chico2"
+      ]
+    },
+    {
+      "dur": 2.6,
+      "lugar": "gym",
+      "plano": "mike:medio",
+      "texto": "Entrenamientos cortos, al límite, y mucho descanso. Lo llamó Heavy Duty.",
+      "habla": "narrador",
+      "caras": {
+        "mike": "esfuerzo"
+      },
+      "poses": {
+        "mike": "curl"
+      },
+      "musculo": {
+        "mike": 0.55
+      }
+    },
+    {
+      "dur": 2.0,
+      "lugar": "gym",
+      "plano": "dos",
+      "texto": "Muchos se rieron de él.",
+      "habla": "narrador",
+      "caras": {
+        "chico1": "burla",
+        "chico2": "burla",
+        "mike": "sospecha"
+      }
+    },
+    {
+      "dur": 1.8,
+      "lugar": "gym",
+      "plano": "mike:cuerpo",
+      "texto": "Pero él no cambió de idea.",
+      "habla": "narrador",
+      "seccion": "subida",
+      "caras": {
+        "mike": "esfuerzo"
+      },
+      "poses": {
+        "mike": "curl"
+      },
+      "musculo": {
+        "mike": 0.7
+      },
+      "ocultar": [
+        "chico1",
+        "chico2"
+      ]
+    },
+    {
+      "dur": 1.8,
+      "lugar": "gym",
+      "plano": "espejo",
+      "caras": {
+        "mike": "orgulloso"
+      },
+      "poses": {
+        "mike": "biceps"
+      },
+      "musculo": {
+        "mike": 0.85
+      },
+      "sinPolera": {
+        "mike": true
+      },
+      "posiciones": {
+        "mike": [
+          0,
+          0.4,
+          3.14159
+        ]
+      },
+      "ocultar": [
+        "chico1",
+        "chico2"
+      ]
+    },
+    {
+      "dur": 2.8,
+      "lugar": "universo",
+      "plano": "general",
+      "texto": "En 1978 ganó el Mister Universo… con la primera puntuación perfecta de la historia.",
+      "habla": "narrador",
+      "seccion": "climax",
+      "transicion": "fundido",
+      "cartel": "ACAPULCO|1978",
+      "flashes": true,
+      "caras": {
+        "mike": "feliz"
+      },
+      "musculo": {
+        "mike": 1
+      },
+      "sinPolera": {
+        "mike": true
+      },
+      "poses": {
+        "mike": "biceps"
+      },
+      "posiciones": {
+        "mike": [
+          0,
+          -1.0,
+          0
+        ]
+      }
+    },
+    {
+      "dur": 2.2,
+      "lugar": "universo",
+      "plano": "mike",
+      "texto": "Trescientos de trescientos.",
+      "habla": "narrador",
+      "cartel": "300 / 300",
+      "flash": true,
+      "caras": {
+        "mike": "orgulloso"
+      }
+    },
+    {
+      "dur": 2.6,
+      "lugar": "olympia",
+      "plano": "general",
+      "texto": "Al año siguiente ganó su categoría en el Mister Olympia… pero no el título general.",
+      "habla": "narrador",
+      "cartel": "1979",
+      "caras": {
+        "mike": "neutral",
+        "rival": "orgulloso"
+      },
+      "musculo": {
+        "mike": 1,
+        "rival": 1
+      },
+      "sinPolera": {
+        "mike": true,
+        "rival": true
+      },
+      "posiciones": {
+        "mike": [
+          -0.9,
+          -1.0,
+          0
+        ]
+      }
+    },
+    {
+      "dur": 2.6,
+      "lugar": "olympia",
+      "plano": "mike",
+      "texto": "En 1980 llegó con la mejor forma de su vida.",
+      "habla": "narrador",
+      "cartel": "1980",
+      "caras": {
+        "mike": "determinado"
+      }
+    },
+    {
+      "dur": 2.6,
+      "lugar": "olympia",
+      "plano": "dos",
+      "texto": "Pero el resultado fue polémico… y quedó lejos del primer lugar.",
+      "habla": "narrador",
+      "caras": {
+        "mike": "triste",
+        "rival": "feliz"
+      }
+    },
+    {
+      "dur": 2.4,
+      "lugar": "olympia",
+      "plano": "mike",
+      "texto": "Con solo veintiocho años, nunca volvió a competir.",
+      "habla": "narrador",
+      "seccion": "triste",
+      "caras": {
+        "mike": "lagrimas"
+      }
+    },
+    {
+      "dur": 2.4,
+      "lugar": "pieza",
+      "plano": "mike",
+      "texto": "Vinieron años muy oscuros.",
+      "habla": "narrador",
+      "transicion": "fundido",
+      "caras": {
+        "mike": "triste"
+      },
+      "poses": {
+        "mike": "pensativo"
+      },
+      "musculo": {
+        "mike": 0.8
+      },
+      "sinPolera": {
+        "mike": false
+      },
+      "angulo": 1.25,
+      "posiciones": {
+        "mike": [
+          0,
+          -1.0,
+          3.14159
+        ]
+      }
+    },
+    {
+      "dur": 2.2,
+      "lugar": "pieza",
+      "plano": "mike",
+      "texto": "Pero sus ideas no murieron.",
+      "habla": "narrador",
+      "caras": {
+        "mike": "determinado"
+      }
+    },
+    {
+      "dur": 3.0,
+      "lugar": "gym",
+      "plano": "dos",
+      "texto": "Un joven inglés, Dorian Yates, entrenó con sus métodos… y ganó seis Mister Olympia.",
+      "habla": "narrador",
+      "seccion": "lucha",
+      "transicion": "fundido",
+      "caras": {
+        "mike": "orgulloso",
+        "chico2": "esfuerzo"
+      },
+      "poses": {
+        "mike": "senalar",
+        "chico2": "curl"
+      },
+      "ocultar": [
+        "chico1"
+      ],
+      "posiciones": {
+        "mike": [
+          -0.9,
+          0.4,
+          0.5
+        ],
+        "chico2": [
+          0.8,
+          0.0,
+          -0.5
+        ]
+      }
+    },
+    {
+      "dur": 2.6,
+      "lugar": "universo",
+      "plano": "general",
+      "texto": "Mike murió en 2001, con solo cuarenta y nueve años.",
+      "habla": "narrador",
+      "seccion": "triste",
+      "transicion": "fundido",
+      "cartel": "2001",
+      "ocultar": [
+        "mike"
+      ]
+    },
+    {
+      "dur": 2.8,
+      "lugar": "pieza",
+      "plano": "pantalla",
+      "texto": "Hoy, millones de jóvenes ven sus videos y escuchan sus palabras.",
+      "habla": "narrador",
+      "seccion": "final",
+      "transicion": "fundido",
+      "pantalla": {
+        "titulo": "Mike Mentzer — Heavy Duty",
+        "vistas_desde": 800000,
+        "vistas_hasta": 6400000
+      }
+    },
+    {
+      "dur": 2.8,
+      "lugar": "universo",
+      "plano": "mike:medio",
+      "texto": "Nunca ganó el Olympia… pero cambió la forma en que millones entrenan.",
+      "habla": "narrador",
+      "flashes": true,
+      "caras": {
+        "mike": "orgulloso"
+      },
+      "musculo": {
+        "mike": 1
+      },
+      "sinPolera": {
+        "mike": true
+      },
+      "posiciones": {
+        "mike": [
+          0,
+          -1.0,
+          0
+        ]
+      }
+    },
+    {
+      "dur": 2.6,
+      "lugar": "gym",
+      "plano": "mike",
+      "texto": "No entrenes más. Entrena mejor. Y piensa por ti mismo.",
+      "habla": "mike",
+      "caras": {
+        "mike": "determinado"
+      },
+      "sinPolera": {
+        "mike": true
+      },
+      "ocultar": [
+        "chico1",
+        "chico2"
+      ],
+      "posiciones": {
+        "mike": [
+          -0.6,
+          0.4,
+          0
+        ]
+      }
+    },
+    {
+      "dur": 3.2,
+      "lugar": "gym",
+      "plano": "general",
+      "texto": "¿De quién hacemos la próxima historia?",
+      "poses": {
+        "mike": "biceps"
+      },
+      "caras": {
+        "mike": "feliz"
+      },
+      "ocultar": [
+        "chico1",
+        "chico2"
+      ],
+      "posiciones": {
+        "mike": [
+          0,
+          0.4,
+          0
+        ]
+      }
+    }
+  ]
+}
