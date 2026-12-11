@@ -583,8 +583,9 @@
   "musica_original": true,
   "volumen_musica": 0.3,
   "cancion": {
-    "archivo": "musica/canciones/david-laid.wav",
+    "archivo": "musica/canciones/outside.wav",
     "entra_en": "lucha",
-    "volumen": 0.42
+    "volumen": 0.42,
+    "desde": 0.4
   }
 }
