@@ -261,7 +261,8 @@
       "habla": "doctor",
       "caras": {
         "doctor": "sonrisa"
-      }
+      },
+      "seccion": "lucha"
     },
     {
       "dur": 2.0,
@@ -279,7 +280,6 @@
       "plano": "pantalla",
       "texto": "Vio a otros que habían cambiado su cuerpo… y pensó: ¿por qué yo no?",
       "habla": "narrador",
-      "seccion": "lucha",
       "transicion": "fundido",
       "pantalla": {
         "titulo": "Transformación natural",
@@ -584,7 +584,7 @@
   "volumen_musica": 0.3,
   "cancion": {
     "archivo": "musica/canciones/david-laid.wav",
-    "entra_en": "climax",
+    "entra_en": "lucha",
     "volumen": 0.42
   }
 }
