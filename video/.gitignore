@@ -6,3 +6,4 @@ voces/kokoro/
 # Local secrets written by `elevenlabs onboard`
 /.env
 musica/canciones/
+clips/

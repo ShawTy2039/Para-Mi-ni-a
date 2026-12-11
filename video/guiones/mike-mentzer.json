@@ -560,27 +560,35 @@
       }
     },
     {
-      "dur": 3.2,
-      "lugar": "gym",
-      "plano": "general",
-      "texto": "¿De quién hacemos la próxima historia?",
+      "dur": 2.8,
+      "lugar": "universo",
+      "plano": "mike:medio",
+      "texto": "Él era… Mike Mentzer.",
+      "habla": "narrador",
+      "flashes": true,
+      "caras": {
+        "mike": "orgulloso"
+      },
+      "musculo": {
+        "mike": 1
+      },
+      "sinPolera": {
+        "mike": true
+      },
       "poses": {
         "mike": "biceps"
       },
-      "caras": {
-        "mike": "feliz"
-      },
-      "ocultar": [
-        "chico1",
-        "chico2"
-      ],
       "posiciones": {
         "mike": [
           0,
-          0.4,
+          -1.0,
           0
         ]
       }
     }
-  ]
+  ],
+  "epilogo": {
+    "archivo": "clips/mike-mentzer-edit.mov",
+    "texto_final": "¿De quién hacemos la próxima historia?"
+  }
 }
