@@ -1,0 +1,99 @@
+{
+  "motor": "cubo",
+  "titulo": "Foto de perfil",
+  "personajes": {
+    "david": {
+      "piel": "#f1c7a3",
+      "pelo": "#3a2618",
+      "peinado": "copete",
+      "camisa": "#3d4a5c",
+      "pantalon": "#2b2f3a",
+      "ojos": "#3f6b8a"
+    }
+  },
+  "lugares": {
+    "escenario": {
+      "tipo": "escenario",
+      "cielo": "#100c16",
+      "texto": " ",
+      "personajes": {
+        "david": {
+          "x": 0,
+          "z": -1.0,
+          "pose": "biceps"
+        }
+      }
+    },
+    "gym": {
+      "tipo": "gimnasio",
+      "cielo": "#26262b",
+      "letrero": "NO TE RINDAS",
+      "personajes": {
+        "david": {
+          "x": 0,
+          "z": 0.4,
+          "pose": "biceps"
+        }
+      }
+    }
+  },
+  "escenas": [
+    {
+      "dur": 2,
+      "lugar": "escenario",
+      "plano": "david:medio",
+      "caras": {
+        "david": "feliz"
+      },
+      "poses": {
+        "david": "biceps"
+      },
+      "musculo": {
+        "david": 1
+      },
+      "sinPolera": {
+        "david": true
+      },
+      "distancia": 1.18,
+      "alzar": 0.1
+    },
+    {
+      "dur": 2,
+      "lugar": "escenario",
+      "plano": "david:medio",
+      "caras": {
+        "david": "orgulloso"
+      },
+      "poses": {
+        "david": "biceps"
+      },
+      "musculo": {
+        "david": 1
+      },
+      "sinPolera": {
+        "david": true
+      },
+      "distancia": 1.18,
+      "alzar": 0.1
+    },
+    {
+      "dur": 2,
+      "lugar": "gym",
+      "plano": "david:medio",
+      "caras": {
+        "david": "determinado"
+      },
+      "poses": {
+        "david": "biceps"
+      },
+      "musculo": {
+        "david": 1
+      },
+      "sinPolera": {
+        "david": true
+      },
+      "distancia": 1.18,
+      "alzar": 0.1
+    }
+  ]
+}

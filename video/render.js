@@ -17,7 +17,7 @@ const opt = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 ? args[i
 const guion = args.find(a => a.endsWith('.json')) || 'guiones/otra-noche-miami.json';
 const FPS = +opt('fps', 30);
 const ANCHO = +opt('ancho', 1080);
-const ALTO = Math.round(ANCHO * 16 / 9 / 2) * 2;
+const ALTO = +opt('alto', Math.round(ANCHO * 16 / 9 / 2) * 2);
 const musica = opt('musica', null);
 let musicaActual = musica;
 let volMusicaActual = +opt('volumen-musica', 0.35);

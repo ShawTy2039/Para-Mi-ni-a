@@ -569,12 +569,13 @@ function cuadro(t) {
     const { f, u } = pj.dirCara();
     const fH = tipo ? new THREE.Vector3(f.x, 0, f.z).normalize() : f;
     const d = tipo === 'medio' ? lerp(5.6, 5.0, empuje) : tipo === 'cuerpo' ? lerp(7.4, 6.6, empuje) : lerp(4.7, 4.15, empuje);
+    const dd = d * (e.distancia ?? 1); if (e.alzar) objetivo.y += e.alzar;
     const lado = e.angulo ?? 0;
     const dir = fH.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), lado);
-    camara.position.copy(objetivo).addScaledVector(dir, d).addScaledVector(tipo ? new THREE.Vector3(0, 1, 0) : u, tipo ? 0.25 : 0.15).add(vaiven);
+    camara.position.copy(objetivo).addScaledVector(dir, dd).addScaledVector(tipo ? new THREE.Vector3(0, 1, 0) : u, tipo ? 0.25 : 0.15).add(vaiven);
     if (!tipo) camara.up.copy(u.y > 0.5 ? new THREE.Vector3(0, 1, 0) : u);
     camara.lookAt(objetivo.clone().addScaledVector(tipo ? new THREE.Vector3(0, 1, 0) : u, tipo ? 0 : -0.12));
-    foco = d; fov = 35;
+    foco = dd; fov = 35;
   } else if (pl === 'dos' && gente.length) {
     const c = new THREE.Vector3(); gente.forEach(([, { pj }]) => c.add(pj.pos('cabeza'))); c.multiplyScalar(1 / gente.length);
     const d = lerp(6.8, 6.0, empuje) + (gente.length > 2 ? 1.2 : 0);
