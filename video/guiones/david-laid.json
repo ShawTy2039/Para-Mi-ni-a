@@ -38,24 +38,21 @@
   },
   "voces": {
     "narrador": {
-      "modelo": "es_MX-ald-medium",
-      "velocidad": 1.08,
-      "tono": -1.5
+      "eleven": "nPczCjzI2devNBz1zQrb",
+      "velocidad": 1.0,
+      "estabilidad": 0.55,
+      "estilo": 0.25
     },
     "david": {
-      "modelo": "es_MX-ald-medium",
-      "velocidad": 1.0,
-      "tono": 1.5
+      "eleven": "TX3LPaxmHKxFdv7VOQHJ"
     },
     "doctor": {
-      "modelo": "es_ES-sharvard-medium",
-      "hablante": 0,
-      "velocidad": 1.05
+      "eleven": "onwK4e9ZLuTAKqWW03F9",
+      "estabilidad": 0.6
     },
     "chico1": {
-      "modelo": "es_MX-ald-medium",
-      "velocidad": 0.95,
-      "tono": 3
+      "eleven": "bIHbv24MWmeRgasZH58o",
+      "estilo": 0.5
     }
   },
   "lugares": {

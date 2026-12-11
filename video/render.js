@@ -55,7 +55,26 @@ function envolvente({ sr, muestras }, fps) {
   const env = rms.map(v => Math.min(1, Math.sqrt(v / p90) * 0.95));
   return env.map((v, i) => +(((env[i - 1] ?? v) + 2 * v + (env[i + 1] ?? v)) / 4).toFixed(3)); // suavizado
 }
+// Voz de ElevenLabs: en el guion, "eleven": "<voice_id>". La clave la pone el proxy
+// del entorno (o la variable ELEVENLABS_API_KEY si corres esto en tu computador).
+function generarVozEleven(texto, cfg, ritmo) {
+  const velocidad = Math.min(1.2, Math.max(0.7, (cfg.velocidad ?? 1) / ritmo)).toFixed(2);
+  const ajustes = { stability: cfg.estabilidad ?? 0.5, similarity_boost: 0.75, style: cfg.estilo ?? 0.3, speed: +velocidad };
+  const clave = crypto.createHash('md5').update(['eleven', texto, cfg.eleven, JSON.stringify(ajustes)].join('|')).digest('hex').slice(0, 12);
+  const wav = path.join(CACHE, clave + '.wav');
+  if (fs.existsSync(wav)) return wav;
+  const mp3 = wav.replace('.wav', '.mp3');
+  const cuerpo = JSON.stringify({ text: texto, model_id: cfg.modelo_eleven || 'eleven_multilingual_v2', voice_settings: ajustes });
+  const r = spawnSync('curl', ['-sS', '-o', mp3, '-w', '%{http_code}', '-X', 'POST',
+    `https://api.elevenlabs.io/v1/text-to-speech/${cfg.eleven}?output_format=mp3_44100_128`,
+    '-H', 'xi-api-key: ' + (process.env.ELEVENLABS_API_KEY || 'proxy-injected'),
+    '-H', 'Content-Type: application/json', '--data-binary', '@-'], { input: cuerpo, encoding: 'utf8' });
+  if (r.stdout.trim() !== '200') throw new Error('ElevenLabs falló (' + r.stdout + '): ' + (fs.existsSync(mp3) ? fs.readFileSync(mp3, 'utf8').slice(0, 300) : r.stderr));
+  spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', mp3, '-ac', '1', '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', wav]);
+  return wav;
+}
 function generarVoz(texto, cfg, ritmo) {
+  if (cfg.eleven) return generarVozEleven(texto, cfg, ritmo);
   const modelo = path.join(raiz, 'voces', cfg.modelo + '.onnx');
   if (!fs.existsSync(modelo)) throw new Error(`No encuentro la voz ${modelo}`);
   const largo = ((cfg.velocidad ?? 1) * ritmo).toFixed(3);

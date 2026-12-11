@@ -120,3 +120,12 @@ Caras: neutral, feliz, sonrisa, triste, sorpresa, sospecha, burla, enojo,
 determinado, esfuerzo, lagrimas, orgulloso.
 
 Ojo: los datos de la historia deben ser reales; los diálogos son dramatizados.
+
+## Voces de ElevenLabs
+
+En `voces` del guion, pon `"eleven": "<voice_id>"` en vez de `"modelo"`. Opcionales:
+`velocidad` (0.7–1.2), `estabilidad` y `estilo` (0–1). La clave se lee de
+`ELEVENLABS_API_KEY` (o la pone el proxy del entorno en la nube). Nunca la subas al repo.
+
+Voces que usamos: Brian `nPczCjzI2devNBz1zQrb` (narrador grave), Liam `TX3LPaxmHKxFdv7VOQHJ`,
+Daniel `onwK4e9ZLuTAKqWW03F9`, Will `bIHbv24MWmeRgasZH58o`.
