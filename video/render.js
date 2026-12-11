@@ -1,7 +1,7 @@
 // Uso:
-//   node render.js guiones/once-once.json            -> salida/once-once.mp4
-//   node render.js guiones/once-once.json --musica cancion.mp3
-//   node render.js guiones/once-once.json --vista     -> solo capturas de prueba (rápido)
+//   node render.js guiones/el-reloj.json            -> salida/el-reloj.mp4
+//   node render.js guiones/el-reloj.json --musica cancion.mp3
+//   node render.js guiones/el-reloj.json --vista     -> solo capturas de prueba (rápido)
 //   Opciones: --fps 30  --ancho 1080  (alto = ancho * 16/9)
 const http = require('http');
 const fs = require('fs');
@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
 
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1] : d; };
-const guion = args.find(a => a.endsWith('.json')) || 'guiones/once-once.json';
+const guion = args.find(a => a.endsWith('.json')) || 'guiones/el-reloj.json';
 const FPS = +opt('fps', 30);
 const ANCHO = +opt('ancho', 1080);
 const ALTO = Math.round(ANCHO * 16 / 9 / 2) * 2;

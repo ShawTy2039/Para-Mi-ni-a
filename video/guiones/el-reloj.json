@@ -1,0 +1,19 @@
+{
+  "titulo": "El reloj",
+  "marca": "",
+  "fondo": "cumple",
+  "personajes": {
+    "el":   { "x": -0.62, "piel": "#f2b98a", "pelo": "#7a4a2a", "peinado": "corto", "camisa": "#4d6b8f", "polera": "#e9e4da", "pantalon": "#2f3442", "gorro": false },
+    "ella": { "x": 0.62,  "piel": "#e8a878", "pelo": "#2a1c16", "peinado": "largo", "camisa": "#3f8f52", "polera": null, "pantalon": "#3a2f4a", "gorro": true }
+  },
+  "escenas": [
+    { "dur": 3.2, "plano": "dos",  "habla": "ella", "texto": "¿Hasta en mi cumpleaños vas a estar mirando la hora?", "caras": { "el": "neutral", "ella": "enojo" } },
+    { "dur": 2.8, "plano": "el",   "habla": "el",   "texto": "A esta hora siempre llamaba a alguien.", "caras": { "el": "triste" } },
+    { "dur": 2.0, "plano": "ella", "habla": "ella", "texto": "¿A quién?", "caras": { "ella": "sospecha" } },
+    { "dur": 3.2, "plano": "el",   "habla": "el",   "texto": "A mi mamá. Hoy también era su cumpleaños.", "caras": { "el": "triste" } },
+    { "dur": 2.2, "plano": "ella", "habla": null,   "texto": "", "caras": { "ella": "sorpresa" } },
+    { "dur": 3.0, "plano": "ella", "habla": "ella", "texto": "¿Por qué nunca me lo dijiste?", "caras": { "ella": "emocionada" } },
+    { "dur": 3.4, "plano": "el",   "habla": "el",   "texto": "Porque quería que hoy fuera solo tu día.", "caras": { "el": "feliz" } },
+    { "dur": 4.0, "plano": "dos",  "habla": null,   "texto": "Ahora es el día de los dos.", "caras": { "el": "feliz", "ella": "emocionada" }, "juntos": true }
+  ]
+}

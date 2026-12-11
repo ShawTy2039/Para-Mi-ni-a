@@ -1,0 +1,19 @@
+{
+  "titulo": "En línea",
+  "marca": "",
+  "fondo": "noche",
+  "personajes": {
+    "el":   { "x": -0.62, "piel": "#d9a070", "pelo": "#1e1410", "peinado": "corto", "camisa": "#b23a48", "polera": "#2b2b2b", "pantalon": "#3a3f55", "gorro": false },
+    "ella": { "x": 0.62,  "piel": "#f5c79e", "pelo": "#a0522d", "peinado": "largo", "camisa": "#6a4c93", "polera": null, "pantalon": "#2f2f3a", "gorro": false }
+  },
+  "escenas": [
+    { "dur": 2.8, "plano": "dos",  "habla": "ella", "texto": "Te escribí hace tres horas.", "caras": { "el": "neutral", "ella": "enojo" } },
+    { "dur": 2.2, "plano": "el",   "habla": "el",   "texto": "Estaba ocupado.", "caras": { "el": "neutral" } },
+    { "dur": 2.6, "plano": "ella", "habla": "ella", "texto": "Saliste en línea todo el rato.", "caras": { "ella": "sospecha" } },
+    { "dur": 1.6, "plano": "el",   "habla": null,   "texto": "", "caras": { "el": "sorpresa" } },
+    { "dur": 3.4, "plano": "el",   "habla": "el",   "texto": "Estaba ocupado... mirando tus fotos.", "caras": { "el": "feliz" } },
+    { "dur": 1.8, "plano": "ella", "habla": null,   "texto": "", "caras": { "ella": "sorpresa" } },
+    { "dur": 2.6, "plano": "ella", "habla": "ella", "texto": "Igual estás castigado.", "caras": { "ella": "feliz" } },
+    { "dur": 3.0, "plano": "dos",  "habla": "el",   "texto": "Vale la pena.", "caras": { "el": "feliz", "ella": "feliz" }, "juntos": true, "corazones": true }
+  ]
+}

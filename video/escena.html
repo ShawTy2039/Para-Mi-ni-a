@@ -19,6 +19,10 @@
     position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.35) 100%);
   }
+  #marca {
+    position: absolute; left: 0; right: 0; top: 4.5%; text-align: center; color: rgba(255,255,255,.85);
+    font: 700 3.2vw "DejaVu Sans", Arial, sans-serif; text-shadow: 0 0.3vw 0.8vw rgba(0,0,0,.6);
+  }
   #fundido { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 </style>
 <script type="importmap">
@@ -33,6 +37,7 @@
   <canvas id="lienzo"></canvas>
   <div id="vineta"></div>
   <div id="sub"></div>
+  <div id="marca"></div>
   <div id="fundido"></div>
 </div>
 <script type="module">
@@ -41,7 +46,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 const params = new URLSearchParams(location.search);
 const MODO_RENDER = params.has('render');
-const guion = await (await fetch(params.get('guion') || 'guiones/once-once.json')).json();
+const guion = await (await fetch(params.get('guion') || 'guiones/el-reloj.json')).json();
 
 // ---------- utilidades ----------
 function azar(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -129,14 +134,86 @@ function fondoNoche() {
 }
 function fondoPlaya() {
   escena.background = new THREE.Color('#8fd3ff');
-  escena.fog = new THREE.Fog('#bfe6ff', 8, 22);
-  const arena = new THREE.Mesh(new THREE.PlaneGeometry(30, 20), mat('#f1d08f')); arena.rotation.x = -Math.PI / 2; escena.add(arena);
-  const mar = new THREE.Mesh(new THREE.PlaneGeometry(40, 10), mat('#2fa6d8', { roughness: 0.3 }));
-  mar.rotation.x = -Math.PI / 2; mar.position.set(0, 0.02, -9); escena.add(mar);
-  animables.push(t => { mar.position.z = -9 + 0.15 * Math.sin(t); });
+  escena.fog = new THREE.Fog('#c9ecff', 10, 30);
+  const arena = new THREE.Mesh(new THREE.PlaneGeometry(40, 8), mat('#f1d08f')); arena.rotation.x = -Math.PI / 2; arena.position.z = 2; escena.add(arena);
+  const mar = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), mat('#2fa6d8', { roughness: 0.25 }));
+  mar.rotation.x = -Math.PI / 2; mar.position.set(0, 0.01, -17); escena.add(mar);
+  // horizonte de mar detrás (para que se vea en los primeros planos)
+  const fondoMar = new THREE.Mesh(new THREE.PlaneGeometry(60, 1.9), mat('#3bb0e0', { roughness: 0.3 }));
+  fondoMar.position.set(0, 0.95, -6); escena.add(fondoMar);
+  const r = azar(9);
+  const olas = [];
+  for (let i = 0; i < 9; i++) {
+    const o = caja(1.6 + r() * 1.5, 0.06, 0.1, '#ffffff', 0.03); const x = (r() - 0.5) * 12, y = 0.3 + r() * 1.4;
+    o.position.set(x, y, -5.9); escena.add(o); const f = r() * 6;
+    animables.push(t => { o.position.x = x + 0.3 * Math.sin(t * 0.8 + f); });
+  }
+  const orilla = caja(40, 0.08, 0.6, '#ffffff', 0.03); orilla.position.set(0, 0.04, -1.2); escena.add(orilla);
+  animables.push(t => { orilla.position.z = -1.2 + 0.25 * Math.sin(t * 1.2); });
   const solM = new THREE.Mesh(new THREE.SphereGeometry(0.9, 32, 24), plano('#fff2a8')); solM.position.set(-3, 5, -12); escena.add(solM);
+  // nubes
+  for (let i = 0; i < 6; i++) {
+    const n = new THREE.Group(); const x = (r() - 0.5) * 12, y = 3.6 + r() * 2;
+    for (let k = 0; k < 4; k++) { const b = caja(0.6 + r() * 0.5, 0.35 + r() * 0.25, 0.4, '#ffffff', 0.12); b.position.set(k * 0.42 - 0.6, (k % 2) * 0.15, 0); n.add(b); }
+    n.position.set(x, y, -5); escena.add(n); animables.push(t => { n.position.x = x + t * 0.08; });
+  }
+  // palmeras
+  for (const [x, z, h] of [[-2.6, -2.2, 3.4], [2.9, -2.8, 3.9], [-4.2, -3.5, 3.0], [4.5, -2.0, 3.2]]) {
+    const p = new THREE.Group(); p.position.set(x, 0, z); escena.add(p);
+    for (let k = 0; k < 6; k++) { const t = caja(0.24, h / 6 + 0.02, 0.24, k % 2 ? '#8b5a2b' : '#a06a35', 0.03); t.position.set(Math.sin(k * 0.4) * 0.15, (k + 0.5) * h / 6, 0); p.add(t); }
+    for (let k = 0; k < 6; k++) {
+      const hoja = new THREE.Group(); hoja.position.y = h; hoja.rotation.y = k / 6 * Math.PI * 2; p.add(hoja);
+      const l = caja(1.3, 0.06, 0.34, k % 2 ? '#2e9e4f' : '#3cb95c', 0.03); l.position.x = 0.6; l.rotation.z = -0.35; hoja.add(l);
+      const f = r() * 6; animables.push(t => { hoja.rotation.z = 0.05 * Math.sin(t * 1.4 + f); });
+    }
+  }
 }
-({ cumple: fondoCumple, noche: fondoNoche, playa: fondoPlaya }[guion.fondo] || fondoCumple)();
+function fondoMiami() {
+  escena.background = new THREE.Color('#1a0f3a');
+  escena.fog = new THREE.Fog('#3a1850', 8, 30);
+  const r = azar(21);
+  // cielo degradado (plano con colores por vértice)
+  const cielo = new THREE.Mesh(new THREE.PlaneGeometry(60, 20, 1, 8), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false }));
+  { const pos = cielo.geometry.attributes.position, cols = [];
+    const a = new THREE.Color('#ff5fa2'), b = new THREE.Color('#2a1460');
+    for (let i = 0; i < pos.count; i++) { const k = clamp01((pos.getY(i) + 10) / 14); const c = a.clone().lerp(b, k); cols.push(c.r, c.g, c.b); }
+    cielo.geometry.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); }
+  cielo.position.set(0, 8, -20); escena.add(cielo);
+  // edificios con ventanas
+  const vent = new THREE.MeshBasicMaterial({ color: '#ffd88a' });
+  const ventGeo = new THREE.PlaneGeometry(0.16, 0.22);
+  for (let i = 0; i < 16; i++) {
+    const w = 1 + r() * 1.4, h = 3 + r() * 7, x = -12 + i * 1.6 + r() * 0.5, z = -11 - r() * 5;
+    const ed = caja(w, h, 1.2, ['#2b2350', '#352a5e', '#241c45'][i % 3], 0.02); ed.position.set(x, h / 2 - 1.5, z); escena.add(ed);
+    for (let y = 0.5; y < h - 0.4; y += 0.45) for (let xx = -w / 2 + 0.25; xx < w / 2 - 0.15; xx += 0.32)
+      if (r() < 0.45) { const v = new THREE.Mesh(ventGeo, vent); v.position.set(x + xx, y - 1.5, z + 0.61); escena.add(v); }
+  }
+  // piso de la azotea y baranda de vidrio con neón
+  const piso = new THREE.Mesh(new THREE.PlaneGeometry(30, 12), mat('#2c2438', { roughness: 0.35 })); piso.rotation.x = -Math.PI / 2; escena.add(piso);
+  const vidrio = new THREE.Mesh(new THREE.PlaneGeometry(20, 1.1), new THREE.MeshStandardMaterial({ color: '#9fd8ff', transparent: true, opacity: 0.18, roughness: 0.1 }));
+  vidrio.position.set(0, 0.55, -3); escena.add(vidrio);
+  const neon1 = caja(20, 0.06, 0.06, new THREE.MeshBasicMaterial({ color: '#ff3fbf' }), 0.02); neon1.position.set(0, 1.12, -3); escena.add(neon1);
+  const neon2 = caja(20, 0.05, 0.05, new THREE.MeshBasicMaterial({ color: '#33e6ff' }), 0.02); neon2.position.set(0, 0.04, -3); escena.add(neon2);
+  // palmeras en silueta
+  for (const [x, z, h] of [[-3.2, -4.5, 4.2], [3.6, -5, 4.6], [-5.5, -6, 3.8], [6, -6.5, 4.4]]) {
+    const p = new THREE.Group(); p.position.set(x, 0, z); escena.add(p);
+    const sil = '#140a26';
+    for (let k = 0; k < 7; k++) { const t = caja(0.22, h / 7 + 0.02, 0.22, sil, 0.02); t.position.set(Math.sin(k * 0.35) * 0.2, (k + 0.5) * h / 7, 0); p.add(t); }
+    for (let k = 0; k < 7; k++) { const g = new THREE.Group(); g.position.y = h; g.rotation.y = k / 7 * Math.PI * 2; p.add(g);
+      const l = caja(1.4, 0.06, 0.3, sil, 0.02); l.position.x = 0.62; l.rotation.z = -0.4; g.add(l);
+      const f = r() * 6; animables.push(t => { g.rotation.z = 0.06 * Math.sin(t * 1.2 + f); }); }
+  }
+  // luces de fiesta que cambian de color
+  const colores = ['#ff3fbf', '#33e6ff', '#a259ff', '#ffb020'];
+  const luces = [0, 1, 2].map(i => { const l = new THREE.PointLight(colores[i], 3.5, 9); escena.add(l); return l; });
+  animables.push(t => luces.forEach((l, i) => {
+    l.position.set(Math.sin(t * 0.9 + i * 2.1) * 3, 3 + Math.sin(t * 1.3 + i) * 0.5, 1.5 + Math.cos(t * 0.7 + i) * 1.5);
+    l.color.set(colores[(Math.floor(t * 0.8) + i) % colores.length]);
+  }));
+  escena.children.filter(o => o.isHemisphereLight)[0].intensity = 0.7;
+  sol.intensity = 1.2; sol.color.set('#ffd2f0');
+}
+({ cumple: fondoCumple, noche: fondoNoche, playa: fondoPlaya, miami: fondoMiami }[guion.fondo] || fondoCumple)();
 
 // ---------- personajes ----------
 const EXPRESIONES = {
@@ -265,6 +342,17 @@ function crearPersonaje(cfg, seed) {
     const pom = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 10), mat('#ffd23f')); pom.position.y = 0.72; gorro.add(pom);
   }
 
+  if (cfg.lentes) { // lentes de sol subidos sobre la cabeza
+    const ml = new THREE.MeshStandardMaterial({ color: '#111111', roughness: 0.15, metalness: 0.3 });
+    for (const s of [-1, 1]) { const l = caja(0.3, 0.17, 0.05, ml, 0.04); l.position.set(s * 0.2, 0.44, 0.1); cara.add(l); }
+    const puente = caja(0.14, 0.04, 0.04, ml, 0.01); puente.position.set(0, 0.47, 0.1); cara.add(puente);
+  }
+  if (cfg.cadena) {
+    const c = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.025, 8, 32, Math.PI), new THREE.MeshStandardMaterial({ color: '#ffcc33', metalness: 0.9, roughness: 0.25 }));
+    c.rotation.z = Math.PI; c.position.set(0, 0.84, 0.29); torso.add(c);
+    const dije = caja(0.09, 0.11, 0.03, new THREE.MeshStandardMaterial({ color: '#ffcc33', metalness: 0.9, roughness: 0.25 }), 0.015); dije.position.set(0, 0.6, 0.3); torso.add(dije);
+  }
+
   raiz.position.x = cfg.x;
   escena.add(raiz);
 
@@ -354,6 +442,7 @@ const ultimaCara = {}; // las expresiones persisten entre escenas
 const carasPorEscena = escenas.map(e => { Object.assign(ultimaCara, e.caras || {}); return { ...ultimaCara }; });
 
 const sub = document.getElementById('sub');
+document.getElementById('marca').textContent = guion.marca || '';
 const fundido = document.getElementById('fundido');
 
 function cuadro(t) {
@@ -370,6 +459,7 @@ function cuadro(t) {
   nombres.forEach((n, i) => {
     const pj = P[n], s = Math.sign(pj.cfg.x) || (i ? 1 : -1);
     pj.raiz.position.x = lerp(pj.cfg.x, s * 0.56, kJ);
+    pj.raiz.visible = !(e.ocultar || []).includes(n);
     const otro = nombres.find(m => m !== n);
     const giro = otro ? -s * 0.35 : 0;
     const hablando = e.habla === n && e.texto && (t - e.ini) < Math.min(e.dur - 0.25, 0.35 + e.texto.length * 0.065);

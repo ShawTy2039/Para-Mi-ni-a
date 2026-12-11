@@ -1,0 +1,20 @@
+{
+  "titulo": "Otra noche",
+  "cancion": "Inspirado en 'Otra noche en Miami' (Bad Bunny). La canción se agrega en Instagram al subir el Reel.",
+  "marca": "",
+  "fondo": "miami",
+  "personajes": {
+    "el":    { "x": -0.62, "piel": "#d9a070", "pelo": "#1a120e", "peinado": "corto", "camisa": "#1f1f24", "polera": "#f4f4f4", "pantalon": "#26262e", "lentes": true, "cadena": true },
+    "amigo": { "x": 0.62,  "piel": "#f2c29a", "pelo": "#c98a3a", "peinado": "corto", "camisa": "#ff6fae", "polera": null, "pantalon": "#2a2a40" }
+  },
+  "escenas": [
+    { "dur": 3.0, "plano": "dos",   "habla": "amigo", "texto": "¡Hermano, esta fiesta está llena por ti!", "caras": { "el": "neutral", "amigo": "feliz" } },
+    { "dur": 2.8, "plano": "el",    "habla": "el",    "texto": "Sí... llena de gente que no conozco.", "caras": { "el": "neutral" } },
+    { "dur": 2.8, "plano": "amigo", "habla": "amigo", "texto": "Pero tienes todo lo que siempre quisiste.", "caras": { "amigo": "sospecha" } },
+    { "dur": 1.8, "plano": "el",    "habla": null,    "texto": "", "caras": { "el": "triste" } },
+    { "dur": 3.8, "plano": "el",    "habla": "el",    "texto": "Tengo todo. Menos a alguien que se quede cuando se apaguen las luces.", "caras": { "el": "triste" } },
+    { "dur": 2.2, "plano": "amigo", "habla": null,    "texto": "", "caras": { "amigo": "triste" } },
+    { "dur": 3.0, "plano": "el",    "habla": "el",    "texto": "Mañana va a ser otra noche igual.", "caras": { "el": "triste" } },
+    { "dur": 3.4, "plano": "dos",   "habla": null,    "texto": "", "caras": { "el": "triste" }, "ocultar": ["amigo"] }
+  ]
+}

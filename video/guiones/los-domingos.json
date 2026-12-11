@@ -1,0 +1,105 @@
+{
+  "titulo": "Los domingos",
+  "marca": "",
+  "fondo": "playa",
+  "personajes": {
+    "el": {
+      "x": -0.62,
+      "piel": "#f2b98a",
+      "pelo": "#3b2a20",
+      "peinado": "corto",
+      "camisa": "#e8d8b0",
+      "polera": "#ffffff",
+      "pantalon": "#5a7da0",
+      "gorro": false
+    },
+    "ella": {
+      "x": 0.62,
+      "piel": "#e8a878",
+      "pelo": "#5a2e1a",
+      "peinado": "largo",
+      "camisa": "#f08080",
+      "polera": null,
+      "pantalon": "#f2e6d0",
+      "gorro": false
+    }
+  },
+  "escenas": [
+    {
+      "dur": 3.0,
+      "plano": "dos",
+      "habla": "ella",
+      "texto": "¿Te acuerdas de la primera vez que vinimos?",
+      "caras": {
+        "el": "feliz",
+        "ella": "feliz"
+      }
+    },
+    {
+      "dur": 3.2,
+      "plano": "el",
+      "habla": "el",
+      "texto": "Me dijiste que el mar era muy grande para tenerle miedo.",
+      "caras": {
+        "el": "feliz"
+      }
+    },
+    {
+      "dur": 3.0,
+      "plano": "ella",
+      "habla": "ella",
+      "texto": "Y tú me prometiste venir todos los domingos.",
+      "caras": {
+        "ella": "feliz"
+      }
+    },
+    {
+      "dur": 2.6,
+      "plano": "el",
+      "habla": "el",
+      "texto": "Y no he faltado ni uno.",
+      "caras": {
+        "el": "neutral"
+      }
+    },
+    {
+      "dur": 2.4,
+      "plano": "ella",
+      "habla": "ella",
+      "texto": "Ya puedes dejar de venir.",
+      "caras": {
+        "ella": "emocionada"
+      }
+    },
+    {
+      "dur": 2.0,
+      "plano": "el",
+      "habla": null,
+      "texto": "",
+      "caras": {
+        "el": "triste"
+      }
+    },
+    {
+      "dur": 3.4,
+      "plano": "el",
+      "habla": "el",
+      "texto": "No puedo. Aquí es el único lugar donde todavía te veo.",
+      "caras": {
+        "el": "triste"
+      }
+    },
+    {
+      "dur": 3.2,
+      "plano": "dos",
+      "habla": null,
+      "texto": "",
+      "caras": {
+        "el": "triste"
+      },
+      "ocultar": [
+        "ella"
+      ]
+    }
+  ]
+}
