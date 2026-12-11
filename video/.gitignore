@@ -3,3 +3,5 @@ salida/
 voces/*.onnx
 voces/*.onnx.json
 voces/kokoro/
+# Local secrets written by `elevenlabs onboard`
+/.env
