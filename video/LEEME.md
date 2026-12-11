@@ -97,3 +97,26 @@ Para ver la escena en vivo mientras la editas, abre un servidor local (`npx serv
 - Los primeros 2 segundos tienen que enganchar: parte con una pregunta o una pelea.
 - Duración ideal: entre 15 y 30 segundos.
 - El giro va al final, y conviene dejar 2 o 3 segundos sin texto para que pegue la música.
+
+## Historias fitness (`"motor": "cubo"`)
+
+`guiones/david-laid.json` usa el estilo de monitos cuadrados para contar la historia
+de una persona real del mundo fitness, con narrador, voces y subtítulos.
+
+Campos de cada escena, además de los de siempre:
+
+| Campo | Qué hace |
+|---|---|
+| `lugar` | `pieza`, `colegio`, `consulta`, `gym` o `escenario` |
+| `plano` | `general`, `dos`, `<nombre>` (cara), `<nombre>:medio`, `<nombre>:cuerpo`, `pantalla`, `radiografia`, `espejo` |
+| `poses` | `parado`, `caminar`, `sentado`, `computador`, `curl`, `biceps`, `triste`, `pensativo`, `senalar` |
+| `musculo` | de `0` (flaco) a `1` (mamado) por personaje |
+| `sinPolera` | lista de personajes sin polera |
+| `cartel` | texto grande arriba, p. ej. `"ESTONIA\|1998"` |
+| `pantalla` | video en el monitor: `titulo`, `vistas_desde`, `vistas_hasta` |
+| `recuerdo` / `flash` | tono sepia / destello blanco |
+
+Caras: neutral, feliz, sonrisa, triste, sorpresa, sospecha, burla, enojo,
+determinado, esfuerzo, lagrimas, orgulloso.
+
+Ojo: los datos de la historia deben ser reales; los diálogos son dramatizados.

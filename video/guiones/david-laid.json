@@ -1,0 +1,411 @@
+{
+  "motor": "cubo",
+  "titulo": "La historia de David Laid",
+  "personajes": {
+    "david": {
+      "piel": "#f1c7a3",
+      "pelo": "#3a2618",
+      "peinado": "copete",
+      "camisa": "#3d4a5c",
+      "pantalon": "#2b2f3a",
+      "ojos": "#3f6b8a"
+    },
+    "doctor": {
+      "piel": "#e0b08a",
+      "pelo": "#9a9a9a",
+      "peinado": "rapado",
+      "camisa": "#f4f6f7",
+      "pantalon": "#5a6a7a",
+      "lentes": true,
+      "manga_larga": true,
+      "barba": true
+    },
+    "chico1": {
+      "piel": "#d9a070",
+      "pelo": "#1c1410",
+      "peinado": "corto",
+      "camisa": "#c0392b",
+      "pantalon": "#2b3a5c",
+      "escala": 1.05
+    },
+    "chico2": {
+      "piel": "#f0c8a0",
+      "pelo": "#c9963a",
+      "peinado": "corto",
+      "camisa": "#27ae60",
+      "pantalon": "#3a3a46"
+    }
+  },
+  "voces": {
+    "narrador": {
+      "modelo": "es_MX-ald-medium",
+      "velocidad": 1.08,
+      "tono": -1.5
+    },
+    "david": {
+      "modelo": "es_MX-ald-medium",
+      "velocidad": 1.0,
+      "tono": 1.5
+    },
+    "doctor": {
+      "modelo": "es_ES-sharvard-medium",
+      "hablante": 0,
+      "velocidad": 1.05
+    },
+    "chico1": {
+      "modelo": "es_MX-ald-medium",
+      "velocidad": 0.95,
+      "tono": 3
+    }
+  },
+  "lugares": {
+    "pieza": {
+      "tipo": "pieza",
+      "cielo": "#9fb8d2",
+      "personajes": {
+        "david": {
+          "x": 0,
+          "z": -1.0,
+          "rotY": 3.14159,
+          "pose": "computador"
+        }
+      }
+    },
+    "colegio": {
+      "tipo": "colegio",
+      "cielo": "#efe3c8",
+      "personajes": {
+        "david": {
+          "x": -1.1,
+          "z": 0,
+          "rotY": 0.35,
+          "pose": "triste"
+        },
+        "chico1": {
+          "x": 0.6,
+          "z": -0.4,
+          "rotY": -0.4,
+          "pose": "senalar"
+        },
+        "chico2": {
+          "x": 1.9,
+          "z": -0.8,
+          "rotY": -0.5
+        }
+      }
+    },
+    "consulta": {
+      "tipo": "consulta",
+      "cielo": "#e3eef0",
+      "personajes": {
+        "david": {
+          "x": -0.6,
+          "z": 0.2,
+          "rotY": 0.35
+        },
+        "doctor": {
+          "x": 1.2,
+          "z": -0.9,
+          "rotY": -0.45
+        }
+      }
+    },
+    "gym": {
+      "tipo": "gimnasio",
+      "cielo": "#26262b",
+      "letrero": "NO TE RINDAS",
+      "personajes": {
+        "david": {
+          "x": 0,
+          "z": 0.4,
+          "pose": "curl"
+        }
+      }
+    },
+    "escenario": {
+      "tipo": "escenario",
+      "cielo": "#100c16",
+      "texto": "DAVID LAID",
+      "personajes": {
+        "david": {
+          "x": 0,
+          "z": -1.0,
+          "pose": "biceps"
+        }
+      }
+    }
+  },
+  "escenas": [
+    {
+      "dur": 3.2,
+      "lugar": "pieza",
+      "plano": "general",
+      "cartel": "ESTONIA|1998",
+      "habla": "narrador",
+      "texto": "Esta es la historia de David Laid.",
+      "caras": {
+        "david": "neutral"
+      },
+      "musculo": {
+        "david": 0
+      }
+    },
+    {
+      "dur": 3.0,
+      "lugar": "pieza",
+      "plano": "david",
+      "habla": "narrador",
+      "texto": "Perdió a su papá cuando era muy chico.",
+      "caras": {
+        "david": "triste"
+      },
+      "angulo": 1.25
+    },
+    {
+      "dur": 3.0,
+      "lugar": "colegio",
+      "plano": "dos",
+      "transicion": "fundido",
+      "habla": "chico1",
+      "texto": "¿Y tú vas a entrenar? Si eres puro hueso.",
+      "caras": {
+        "chico1": "burla",
+        "chico2": "feliz",
+        "david": "triste"
+      }
+    },
+    {
+      "dur": 3.0,
+      "lugar": "colegio",
+      "plano": "david",
+      "habla": "narrador",
+      "texto": "Era flaco, tímido… y se burlaban de él.",
+      "caras": {
+        "david": "lagrimas"
+      }
+    },
+    {
+      "dur": 3.0,
+      "lugar": "consulta",
+      "plano": "general",
+      "transicion": "fundido",
+      "cartel": "14 AÑOS",
+      "habla": "narrador",
+      "texto": "A los 14 años, el médico le encontró algo.",
+      "caras": {
+        "david": "neutral",
+        "doctor": "neutral"
+      },
+      "mirar": {
+        "david": 0.3
+      }
+    },
+    {
+      "dur": 2.8,
+      "lugar": "consulta",
+      "plano": "radiografia",
+      "habla": "doctor",
+      "texto": "Tienes escoliosis. Tu columna está desviada."
+    },
+    {
+      "dur": 3.0,
+      "lugar": "consulta",
+      "plano": "doctor",
+      "habla": "doctor",
+      "texto": "Fortalecer la espalda te va a ayudar mucho.",
+      "caras": {
+        "doctor": "sonrisa"
+      }
+    },
+    {
+      "dur": 2.4,
+      "lugar": "consulta",
+      "plano": "david",
+      "habla": "narrador",
+      "texto": "Y ahí empezó todo.",
+      "caras": {
+        "david": "determinado"
+      }
+    },
+    {
+      "dur": 3.4,
+      "lugar": "pieza",
+      "plano": "pantalla",
+      "transicion": "fundido",
+      "habla": "narrador",
+      "texto": "Se inspiró en youtubers de fitness y empezó a entrenar.",
+      "pantalla": {
+        "titulo": "Transformación natural",
+        "vistas_desde": 120000,
+        "vistas_hasta": 130000
+      }
+    },
+    {
+      "dur": 3.0,
+      "lugar": "gym",
+      "plano": "david:medio",
+      "habla": "narrador",
+      "texto": "Día tras día. Sin saltarse un entrenamiento.",
+      "caras": {
+        "david": "esfuerzo"
+      },
+      "poses": {
+        "david": "curl"
+      },
+      "musculo": {
+        "david": 0.15
+      }
+    },
+    {
+      "dur": 2.8,
+      "lugar": "gym",
+      "plano": "david:cuerpo",
+      "texto": "",
+      "caras": {
+        "david": "esfuerzo"
+      },
+      "poses": {
+        "david": "curl"
+      },
+      "musculo": {
+        "david": 0.35
+      }
+    },
+    {
+      "dur": 3.2,
+      "lugar": "gym",
+      "plano": "espejo",
+      "cartel": "DICIEMBRE 2013",
+      "habla": "narrador",
+      "texto": "En 2013 subió su primer video de transformación.",
+      "caras": {
+        "david": "orgulloso"
+      },
+      "poses": {
+        "david": "biceps"
+      },
+      "posiciones": {
+        "david": [
+          0,
+          0.4,
+          3.14159
+        ]
+      },
+      "musculo": {
+        "david": 0.5
+      }
+    },
+    {
+      "dur": 3.2,
+      "lugar": "pieza",
+      "plano": "pantalla",
+      "cartel": "AGOSTO 2015",
+      "habla": "narrador",
+      "texto": "En 2015 publicó su transformación de tres años…",
+      "pantalla": {
+        "titulo": "Transformación de 3 años",
+        "vistas_desde": 0,
+        "vistas_hasta": 2400000
+      }
+    },
+    {
+      "dur": 3.4,
+      "lugar": "pieza",
+      "plano": "pantalla",
+      "habla": "narrador",
+      "texto": "…y el video explotó: más de 51 millones de vistas.",
+      "pantalla": {
+        "titulo": "Transformación de 3 años",
+        "vistas_desde": 2400000,
+        "vistas_hasta": 51000000
+      }
+    },
+    {
+      "dur": 2.6,
+      "lugar": "pieza",
+      "plano": "david",
+      "texto": "",
+      "caras": {
+        "david": "sorpresa"
+      },
+      "poses": {
+        "david": "computador"
+      },
+      "musculo": {
+        "david": 0.75
+      },
+      "angulo": 1.25
+    },
+    {
+      "dur": 3.8,
+      "lugar": "gym",
+      "plano": "david:cuerpo",
+      "flash": true,
+      "habla": "narrador",
+      "texto": "El flaco del que se burlaban se volvió uno de los físicos más famosos del mundo.",
+      "caras": {
+        "david": "orgulloso"
+      },
+      "poses": {
+        "david": "biceps"
+      },
+      "posiciones": {
+        "david": [
+          0,
+          0.4,
+          0
+        ]
+      },
+      "musculo": {
+        "david": 1
+      },
+      "sinPolera": {
+        "david": true
+      }
+    },
+    {
+      "dur": 3.6,
+      "lugar": "escenario",
+      "plano": "general",
+      "flashes": true,
+      "cartel": "2023",
+      "habla": "narrador",
+      "texto": "Y en 2023, Gymshark lo nombró su director creativo de levantamiento.",
+      "caras": {
+        "david": "feliz"
+      },
+      "musculo": {
+        "david": 1
+      },
+      "sinPolera": {
+        "david": true
+      }
+    },
+    {
+      "dur": 3.6,
+      "lugar": "escenario",
+      "plano": "david",
+      "habla": "narrador",
+      "texto": "Todo empezó con una espalda débil… y las ganas de no rendirse.",
+      "caras": {
+        "david": "orgulloso"
+      }
+    },
+    {
+      "dur": 3.0,
+      "lugar": "gym",
+      "plano": "general",
+      "texto": "¿De quién hacemos la próxima historia?",
+      "poses": {
+        "david": "biceps"
+      },
+      "posiciones": {
+        "david": [
+          0,
+          0.4,
+          0
+        ]
+      }
+    }
+  ]
+}

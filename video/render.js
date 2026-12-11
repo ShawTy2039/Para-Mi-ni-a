@@ -144,7 +144,7 @@ function mezclar(video, clips, dur, conMusica, salida) {
     dur = datos.escenas.reduce((a, e) => a + e.dur, 0);
   } else {
     await new Promise(r => server.listen(0, r));
-    const html = datos.motor === 'cine' ? 'escena-cine.html' : 'escena.html';
+    const html = { cine: 'escena-cine.html', cubo: 'escena-cubo.html' }[datos.motor] || 'escena.html';
     const url = `http://127.0.0.1:${server.address().port}/${html}?render&guion=${encodeURIComponent(rel)}`;
     const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
     const page = await browser.newPage({ viewport: { width: ANCHO, height: ALTO }, deviceScaleFactor: 1 });
