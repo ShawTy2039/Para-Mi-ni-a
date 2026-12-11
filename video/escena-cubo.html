@@ -8,8 +8,12 @@
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
   #marco { position: relative; width: 100vw; height: 100vh; overflow: hidden; font-family: "DejaVu Sans", Arial, sans-serif; }
   canvas { display: block; width: 100%; height: 100%; }
-  #sub { position: absolute; left: 7%; right: 7%; top: 68%; text-align: center; color: #fff; font-weight: 800; font-size: 4.6vw;
-         line-height: 1.28; text-shadow: 0 0 0.5vw rgba(0,0,0,.95), 0 0.3vw 1.2vw rgba(0,0,0,.8); }
+  #sub { position: absolute; left: 6%; right: 6%; top: 61%; text-align: center; color: #fff; font-weight: 900; font-size: 7.6vw;
+         line-height: 1.18; paint-order: stroke fill; -webkit-text-stroke: 0.9vw #000; text-shadow: 0 0.5vw 1.6vw rgba(0,0,0,.7); }
+  #sub span { display: inline-block; margin: 0 0.3vw; transition: none; }
+  #sub span.ya { color: #fff; }
+  #sub span.ahora { color: #ffd34d; }
+  #sub span.luego { color: rgba(255,255,255,.92); }
   #cartel { position: absolute; left: 0; right: 0; top: 9%; text-align: center; color: #fff; font-weight: 800; font-size: 8vw;
             letter-spacing: .02em; text-shadow: 0 0.4vw 1.6vw rgba(0,0,0,.75); opacity: 0; }
   #cartel small { display: block; font-size: 3.6vw; font-weight: 600; opacity: .9; margin-top: 1vw; }
@@ -114,6 +118,35 @@ const EXPRESIONES = {
   orgulloso:    { cejas: [0.05, 0.05],  cejaY: 0.02,  ojos: 0.9,  boca: 'sonrisa', mej: 0.6 },
 };
 
+// Subtítulos estilo TikTok: frases cortas y la palabra que se dice en amarillo
+function trozos(palabras) {
+  const out = []; let cur = [];
+  palabras.forEach(p => { cur.push(p); if (cur.length >= 4 || /[.,…?!:;]$/.test(p[2])) { out.push(cur); cur = []; } });
+  if (cur.length) out.push(cur);
+  return out;
+}
+function esc(t) { return t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]); }
+function ponerSubtitulo(e, te) {
+  const sub = document.getElementById('sub');
+  sub.style.top = e.plano === 'pantalla' ? '75%' : '61%';
+  if (!e.texto) { sub.style.opacity = 0; return; }
+  if (!e.voz || !e.voz.palabras || !e.voz.palabras.length) {
+    sub.innerHTML = esc(e.texto); sub.style.opacity = clamp01(te / 0.1); sub.style.transform = ''; return;
+  }
+  e._trozos = e._trozos || trozos(e.voz.palabras);
+  const tv = te - e.voz.inicio;
+  if (tv < e.voz.palabras[0][0] - 0.05) { sub.style.opacity = 0; return; }
+  let k = 0; e._trozos.forEach((tr, i) => { if (tv >= tr[0][0] - 0.05) k = i; });
+  const tr = e._trozos[k];
+  sub.innerHTML = tr.map(p => {
+    const c = tv < p[0] ? 'luego' : (tv < p[1] + 0.05 || p === tr[tr.length - 1] && tv < p[1] + 0.4) ? 'ahora' : 'ya';
+    const esc2 = c === 'ahora' ? ' style="transform:scale(1.12)"' : '';
+    return `<span class="${c}"${esc2}>${esc(p[2])}</span>`;
+  }).join(' ');
+  const t0 = tv - tr[0][0];
+  sub.style.opacity = 1;
+  sub.style.transform = `scale(${lerp(0.86, 1, suave(clamp01((t0 + 0.05) / 0.14)))})`;
+}
 function crearPersonaje(cfg, seed) {
   const r = azar(seed);
   const raiz = new THREE.Group();
@@ -455,13 +488,13 @@ function lugarEscenario(g, cfg) {
   const txt = lienzoTex(1024, 256, (x, w, h) => { x.fillStyle = '#1a1428'; x.fillRect(0, 0, w, h); x.fillStyle = cfg.colorTexto || '#ffd34d'; x.font = 'bold 120px DejaVu Sans'; x.textAlign = 'center'; x.fillText(cfg.texto || 'CAMPEÓN', w / 2, 170); });
   const cartelM = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 1.1), new THREE.MeshBasicMaterial({ map: txt.t, color: new THREE.Color(1.8, 1.8, 1.8) })); cartelM.position.set(0, 3.55, -3.45); g.add(cartelM);
   const tarima = caja(6, 0.3, 3, '#2a2236', 0.03); tarima.position.set(0, 0.15, -1.2); g.add(tarima);
-  const focos = [];
+  const focos = [], conos = [];
   for (const [x, c] of [[-2.5, '#ffd9a0'], [2.5, '#a0c8ff'], [0, '#ffffff']]) {
     const sp = new THREE.SpotLight(c, 13, 15, 0.42, 0.5, 1.2); sp.position.set(x, 6, 2); sp.target.position.set(0, 1, -1.2); g.add(sp); g.add(sp.target);
     const cono = new THREE.Mesh(new THREE.ConeGeometry(1.4, 6, 24, 1, true), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide }));
-    cono.position.set(x * 0.6, 3.2, 0.4); cono.lookAt(0, 1, -1.2); cono.rotateX(-Math.PI / 2); g.add(cono); focos.push(sp);
+    cono.position.set(x * 0.6, 3.2, 0.4); cono.lookAt(0, 1, -1.2); cono.rotateX(-Math.PI / 2); g.add(cono); focos.push(sp); conos.push(cono);
   }
-  return { escenario: true, puntos: { camaraGeneral: [[0, 2.2, 6.4], [0, 1.6, -1.2]] } };
+  return { escenario: true, conos, puntos: { camaraGeneral: [[0, 2.2, 6.4], [0, 1.6, -1.2]] } };
 }
 const TIPOS = { pieza: lugarPieza, consulta: lugarConsulta, colegio: lugarColegio, gimnasio: lugarGimnasio, escenario: lugarEscenario };
 
@@ -495,6 +528,7 @@ function cuadro(t) {
   const e = escenas[idx], p = (t - e.ini) / e.dur, te = t - e.ini, st = estados[idx];
   const L = LUGARES[e.lugar];
   for (const l of Object.values(LUGARES)) l.g.visible = l === L;
+  if (L.datos && L.datos.conos) L.datos.conos.forEach(c => c.visible = e.plano === 'general');
   escena.background = L.fondo;
   const og = L.g.position;
 
@@ -555,8 +589,7 @@ function cuadro(t) {
   bokeh.uniforms.focus.value = foco;
 
   // textos y efectos
-  $('sub').textContent = e.texto || '';
-  $('sub').style.opacity = e.texto ? clamp01(te / 0.08) : 0;
+  ponerSubtitulo(e, te);
   const c = $('cartel');
   if (e.cartel) { c.innerHTML = e.cartel.replace(/\|/g, '<small>') + (e.cartel.includes('|') ? '</small>' : ''); c.style.opacity = clamp01(te / 0.3) * clamp01((e.dur - te) / 0.3); c.style.transform = `scale(${lerp(1.08, 1, suave(clamp01(te / 0.5)))})`; }
   else c.style.opacity = 0;

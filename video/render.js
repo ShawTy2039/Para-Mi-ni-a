@@ -19,8 +19,9 @@ const FPS = +opt('fps', 30);
 const ANCHO = +opt('ancho', 1080);
 const ALTO = Math.round(ANCHO * 16 / 9 / 2) * 2;
 const musica = opt('musica', null);
-const volMusica = +opt('volumen-musica', 0.35);
-const musicaDesde = +opt('musica-desde', 0);
+let musicaActual = musica;
+let volMusicaActual = +opt('volumen-musica', 0.35);
+let musicaDesdeActual = +opt('musica-desde', 0);
 const vista = args.includes('--vista');
 const sinRender = args.includes('--sin-render');
 const quitarVocesMusica = args.includes('--quitar-voces-musica'); // deja solo lo que no está al centro (sin voces)
@@ -60,17 +61,30 @@ function envolvente({ sr, muestras }, fps) {
 function generarVozEleven(texto, cfg, ritmo) {
   const velocidad = Math.min(1.2, Math.max(0.7, (cfg.velocidad ?? 1) / ritmo)).toFixed(2);
   const ajustes = { stability: cfg.estabilidad ?? 0.5, similarity_boost: 0.75, style: cfg.estilo ?? 0.3, speed: +velocidad };
-  const clave = crypto.createHash('md5').update(['eleven', texto, cfg.eleven, JSON.stringify(ajustes)].join('|')).digest('hex').slice(0, 12);
-  const wav = path.join(CACHE, clave + '.wav');
-  if (fs.existsSync(wav)) return wav;
-  const mp3 = wav.replace('.wav', '.mp3');
+  const clave = crypto.createHash('md5').update(['eleven2', texto, cfg.eleven, JSON.stringify(ajustes)].join('|')).digest('hex').slice(0, 12);
+  const wav = path.join(CACHE, clave + '.wav'), info = path.join(CACHE, clave + '.json');
+  if (fs.existsSync(wav) && fs.existsSync(info)) return wav;
+  const resp = path.join(CACHE, clave + '-resp.json');
   const cuerpo = JSON.stringify({ text: texto, model_id: cfg.modelo_eleven || 'eleven_multilingual_v2', voice_settings: ajustes });
-  const r = spawnSync('curl', ['-sS', '-o', mp3, '-w', '%{http_code}', '-X', 'POST',
-    `https://api.elevenlabs.io/v1/text-to-speech/${cfg.eleven}?output_format=mp3_44100_128`,
+  const r = spawnSync('curl', ['-sS', '-o', resp, '-w', '%{http_code}', '-X', 'POST',
+    `https://api.elevenlabs.io/v1/text-to-speech/${cfg.eleven}/with-timestamps?output_format=mp3_44100_128`,
     '-H', 'xi-api-key: ' + (process.env.ELEVENLABS_API_KEY || 'proxy-injected'),
     '-H', 'Content-Type: application/json', '--data-binary', '@-'], { input: cuerpo, encoding: 'utf8' });
-  if (r.stdout.trim() !== '200') throw new Error('ElevenLabs falló (' + r.stdout + '): ' + (fs.existsSync(mp3) ? fs.readFileSync(mp3, 'utf8').slice(0, 300) : r.stderr));
-  spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', mp3, '-ac', '1', '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', wav]);
+  const txt = fs.existsSync(resp) ? fs.readFileSync(resp, 'utf8') : '';
+  if (r.stdout.trim() !== '200') throw new Error('ElevenLabs falló (' + r.stdout + '): ' + (txt.slice(0, 300) || r.stderr));
+  const d = JSON.parse(txt); fs.unlinkSync(resp);
+  const mp3 = wav.replace('.wav', '.mp3'); fs.writeFileSync(mp3, Buffer.from(d.audio_base64, 'base64'));
+  // palabras con su tiempo, a partir de la alineación por letra
+  const al = d.alignment, palabras = []; let cur = null;
+  al.characters.forEach((ch, i) => {
+    if (/\s/.test(ch)) { if (cur) { palabras.push(cur); cur = null; } return; }
+    if (!cur) cur = { w: '', t0: al.character_start_times_seconds[i] };
+    cur.w += ch; cur.t1 = al.character_end_times_seconds[i];
+  });
+  if (cur) palabras.push(cur);
+  const ini = Math.max(0, palabras[0].t0 - 0.04), fin = palabras[palabras.length - 1].t1 + 0.18;
+  spawnSync('ffmpeg', ['-v', 'error', '-y', '-ss', ini.toFixed(3), '-t', (fin - ini).toFixed(3), '-i', mp3, '-ac', '1', '-ar', '44100', wav]);
+  fs.writeFileSync(info, JSON.stringify(palabras.map(p => [+(p.t0 - ini).toFixed(3), +(p.t1 - ini).toFixed(3), p.w])));
   return wav;
 }
 function generarVoz(texto, cfg, ritmo) {
@@ -105,6 +119,8 @@ function procesarVoces(datos) {
       const w = leerWav(wav), dv = w.muestras.length / w.sr;
       e.dur = Math.max(e.dur, VOZ_INICIO + dv + VOZ_COLA);
       e.voz = { inicio: VOZ_INICIO, fps: FPS, env: envolvente(w, FPS) };
+      const info = wav.replace('.wav', '.json');
+      if (fs.existsSync(info)) e.voz.palabras = JSON.parse(fs.readFileSync(info, 'utf8'));
       clips.push({ wav, en: t + VOZ_INICIO });
     }
     t += e.dur;
@@ -137,9 +153,9 @@ function mezclar(video, clips, dur, conMusica, salida) {
   let final;
   if (conMusica) {
     const m = clips.length + 1;
-    ent.push('-ss', String(musicaDesde), '-i', musica);
+    ent.push('-ss', String(musicaDesdeActual), '-i', musicaActual);
     const sinVoz = quitarVocesMusica ? 'pan=stereo|c0=c0-c1|c1=c1-c0,volume=9dB,' : '';
-    fil.push(`[${m}:a]aresample=44100,aformat=channel_layouts=stereo,${sinVoz}volume=${volMusica},afade=t=in:st=0:d=1,afade=t=out:st=${Math.max(0, dur - 2.5).toFixed(2)}:d=2.5,apad=whole_dur=${dur.toFixed(2)}[mus]`);
+    fil.push(`[${m}:a]aresample=44100,aformat=channel_layouts=stereo,${sinVoz}volume=${volMusicaActual},afade=t=in:st=0:d=1,afade=t=out:st=${Math.max(0, dur - 2.5).toFixed(2)}:d=2.5,apad=whole_dur=${dur.toFixed(2)}[mus]`);
     if (voces) {
       fil.push(`[voces]asplit=2[vz1][vz2]`, `[mus][vz1]sidechaincompress=threshold=0.04:ratio=5:attack=30:release=400[musb]`, `[musb][vz2]amix=inputs=2:normalize=0,alimiter=limit=0.95[out]`);
     } else fil.push(`[mus]anull[out]`);
@@ -197,7 +213,20 @@ function mezclar(video, clips, dur, conMusica, salida) {
   }
 
   const salida = path.join(SAL, `${nombre}.mp4`);
-  mezclar(videoMudo, clips, dur, false, salida);
+  if (datos.musica_original && !musica) {
+    // música propia generada por código, por secciones del guion (sin derechos de terceros)
+    let t = 0; const secciones = [];
+    for (const e of datos.escenas) { if (e.seccion) secciones.push([e.seccion, +t.toFixed(2)]); t += e.dur; }
+    const plan = path.join(TMP, nombre + '-musica.json'), wavM = path.join(TMP, nombre + '-musica.wav');
+    fs.writeFileSync(plan, JSON.stringify({ dur, secciones: secciones.length ? secciones : [['intro', 0]] }));
+    const r = spawnSync('python3', ['-I', path.join(raiz, 'musica', 'generar.py'), plan, wavM], { stdio: 'inherit' });
+    if (r.status !== 0) throw new Error('No se pudo generar la música');
+    musicaActual = wavM; volMusicaActual = datos.volumen_musica ?? 0.32; musicaDesdeActual = 0;
+    mezclar(videoMudo, clips, dur, false, path.join(SAL, `${nombre}-solo-voces.mp4`));
+    mezclar(videoMudo, clips, dur, true, salida);
+  } else {
+    mezclar(videoMudo, clips, dur, false, salida);
+  }
   console.log(`\rListo: ${salida}`);
   if (musica) {
     const conM = path.join(SAL, `${nombre}-con-musica.mp4`);

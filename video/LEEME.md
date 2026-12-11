@@ -129,3 +129,13 @@ En `voces` del guion, pon `"eleven": "<voice_id>"` en vez de `"modelo"`. Opciona
 
 Voces que usamos: Brian `nPczCjzI2devNBz1zQrb` (narrador grave), Liam `TX3LPaxmHKxFdv7VOQHJ`,
 Daniel `onwK4e9ZLuTAKqWW03F9`, Will `bIHbv24MWmeRgasZH58o`.
+
+## Subtítulos y música original
+
+- Con voces de ElevenLabs, los subtítulos salen en frases cortas y la palabra que se
+  dice se marca en amarillo (usa los tiempos que entrega ElevenLabs).
+- `"musica_original": true` en el guion genera música propia (piano, cuerdas y
+  percusión, `musica/generar.py`), sin derechos de terceros. Marca en las escenas
+  `"seccion"`: `intro`, `triste`, `lucha`, `subida`, `climax` o `final`, y la música
+  cambia ahí. Salen dos archivos: `<nombre>.mp4` (con música) y `<nombre>-solo-voces.mp4`.
+  `"volumen_musica"` ajusta el volumen (por defecto 0.32).

@@ -39,9 +39,9 @@
   "voces": {
     "narrador": {
       "eleven": "nPczCjzI2devNBz1zQrb",
-      "velocidad": 1.0,
-      "estabilidad": 0.55,
-      "estilo": 0.25
+      "velocidad": 0.96,
+      "estabilidad": 0.45,
+      "estilo": 0.4
     },
     "david": {
       "eleven": "TX3LPaxmHKxFdv7VOQHJ"
@@ -134,37 +134,76 @@
   },
   "escenas": [
     {
-      "dur": 3.2,
+      "dur": 2.6,
+      "lugar": "escenario",
+      "plano": "general",
+      "texto": "Hoy, millones de personas lo admiran.",
+      "habla": "narrador",
+      "seccion": "intro",
+      "flashes": true,
+      "caras": {
+        "david": "orgulloso"
+      },
+      "musculo": {
+        "david": 1
+      },
+      "sinPolera": {
+        "david": true
+      },
+      "poses": {
+        "david": "biceps"
+      }
+    },
+    {
+      "dur": 2.4,
+      "lugar": "escenario",
+      "plano": "david:medio",
+      "texto": "Pero hace unos años… nadie habría apostado por él.",
+      "habla": "narrador",
+      "caras": {
+        "david": "neutral"
+      }
+    },
+    {
+      "dur": 2.6,
       "lugar": "pieza",
       "plano": "general",
-      "cartel": "ESTONIA|1998",
-      "habla": "narrador",
       "texto": "Esta es la historia de David Laid.",
+      "habla": "narrador",
+      "seccion": "triste",
+      "transicion": "fundido",
+      "cartel": "ESTONIA|1998",
       "caras": {
         "david": "neutral"
       },
       "musculo": {
         "david": 0
+      },
+      "sinPolera": {
+        "david": false
+      },
+      "poses": {
+        "david": "computador"
       }
     },
     {
-      "dur": 3.0,
+      "dur": 2.4,
       "lugar": "pieza",
       "plano": "david",
-      "habla": "narrador",
       "texto": "Perdió a su papá cuando era muy chico.",
+      "habla": "narrador",
       "caras": {
         "david": "triste"
       },
       "angulo": 1.25
     },
     {
-      "dur": 3.0,
+      "dur": 2.4,
       "lugar": "colegio",
       "plano": "dos",
-      "transicion": "fundido",
-      "habla": "chico1",
       "texto": "¿Y tú vas a entrenar? Si eres puro hueso.",
+      "habla": "chico1",
+      "transicion": "fundido",
       "caras": {
         "chico1": "burla",
         "chico2": "feliz",
@@ -172,23 +211,23 @@
       }
     },
     {
-      "dur": 3.0,
+      "dur": 2.4,
       "lugar": "colegio",
       "plano": "david",
+      "texto": "Era flaco, tímido… y en el colegio se burlaban de él.",
       "habla": "narrador",
-      "texto": "Era flaco, tímido… y se burlaban de él.",
       "caras": {
         "david": "lagrimas"
       }
     },
     {
-      "dur": 3.0,
+      "dur": 2.4,
       "lugar": "consulta",
       "plano": "general",
+      "texto": "Y a los catorce años, llegó otro golpe.",
+      "habla": "narrador",
       "transicion": "fundido",
       "cartel": "14 AÑOS",
-      "habla": "narrador",
-      "texto": "A los 14 años, el médico le encontró algo.",
       "caras": {
         "david": "neutral",
         "doctor": "neutral"
@@ -198,39 +237,50 @@
       }
     },
     {
-      "dur": 2.8,
+      "dur": 2.4,
       "lugar": "consulta",
       "plano": "radiografia",
-      "habla": "doctor",
-      "texto": "Tienes escoliosis. Tu columna está desviada."
+      "texto": "Tienes escoliosis. Tu columna está desviada.",
+      "habla": "doctor"
     },
     {
-      "dur": 3.0,
+      "dur": 2.2,
       "lugar": "consulta",
-      "plano": "doctor",
-      "habla": "doctor",
-      "texto": "Fortalecer la espalda te va a ayudar mucho.",
+      "plano": "david",
+      "texto": "Muchos se habrían rendido ahí.",
+      "habla": "narrador",
       "caras": {
-        "doctor": "sonrisa"
+        "david": "triste"
       }
     },
     {
       "dur": 2.4,
       "lugar": "consulta",
+      "plano": "doctor",
+      "texto": "Pero si fortaleces la espalda, puedes mejorar mucho.",
+      "habla": "doctor",
+      "caras": {
+        "doctor": "sonrisa"
+      }
+    },
+    {
+      "dur": 2.0,
+      "lugar": "consulta",
       "plano": "david",
+      "texto": "Y él decidió no rendirse.",
       "habla": "narrador",
-      "texto": "Y ahí empezó todo.",
       "caras": {
         "david": "determinado"
       }
     },
     {
-      "dur": 3.4,
+      "dur": 2.6,
       "lugar": "pieza",
       "plano": "pantalla",
-      "transicion": "fundido",
+      "texto": "Vio a otros que habían cambiado su cuerpo… y pensó: ¿por qué yo no?",
       "habla": "narrador",
-      "texto": "Se inspiró en youtubers de fitness y empezó a entrenar.",
+      "seccion": "lucha",
+      "transicion": "fundido",
       "pantalla": {
         "titulo": "Transformación natural",
         "vistas_desde": 120000,
@@ -238,48 +288,95 @@
       }
     },
     {
-      "dur": 3.0,
+      "dur": 2.2,
+      "lugar": "pieza",
+      "plano": "david",
+      "texto": "Si ellos pudieron… yo también.",
+      "habla": "david",
+      "caras": {
+        "david": "determinado"
+      },
+      "poses": {
+        "david": "computador"
+      },
+      "angulo": 1.25
+    },
+    {
+      "dur": 2.4,
+      "lugar": "gym",
+      "plano": "general",
+      "texto": "Los primeros meses fueron duros.",
+      "habla": "narrador",
+      "transicion": "fundido",
+      "caras": {
+        "david": "esfuerzo"
+      },
+      "poses": {
+        "david": "curl"
+      },
+      "musculo": {
+        "david": 0.05
+      },
+      "posiciones": {
+        "david": [
+          0,
+          0.4,
+          0
+        ]
+      }
+    },
+    {
+      "dur": 2.2,
       "lugar": "gym",
       "plano": "david:medio",
+      "texto": "Nadie lo veía. Nadie lo aplaudía.",
       "habla": "narrador",
-      "texto": "Día tras día. Sin saltarse un entrenamiento.",
       "caras": {
         "david": "esfuerzo"
-      },
-      "poses": {
-        "david": "curl"
-      },
-      "musculo": {
-        "david": 0.15
       }
     },
     {
-      "dur": 2.8,
+      "dur": 2.2,
       "lugar": "gym",
-      "plano": "david:cuerpo",
-      "texto": "",
+      "plano": "david",
+      "texto": "Y los resultados no llegaban.",
+      "habla": "narrador",
       "caras": {
-        "david": "esfuerzo"
+        "david": "triste"
       },
       "poses": {
-        "david": "curl"
-      },
-      "musculo": {
-        "david": 0.35
+        "david": "pensativo"
       }
     },
     {
-      "dur": 3.2,
+      "dur": 2.2,
+      "lugar": "gym",
+      "plano": "david",
+      "texto": "Pero siguió. Un día más.",
+      "habla": "narrador",
+      "caras": {
+        "david": "determinado"
+      },
+      "poses": {
+        "david": "curl"
+      }
+    },
+    {
+      "dur": 1.8,
       "lugar": "gym",
       "plano": "espejo",
-      "cartel": "DICIEMBRE 2013",
+      "texto": "Un año.",
       "habla": "narrador",
-      "texto": "En 2013 subió su primer video de transformación.",
+      "seccion": "subida",
+      "cartel": "AÑO 1",
       "caras": {
-        "david": "orgulloso"
+        "david": "esfuerzo"
       },
       "poses": {
         "david": "biceps"
+      },
+      "musculo": {
+        "david": 0.25
       },
       "posiciones": {
         "david": [
@@ -287,18 +384,67 @@
           0.4,
           3.14159
         ]
-      },
-      "musculo": {
-        "david": 0.5
       }
     },
     {
-      "dur": 3.2,
+      "dur": 1.8,
+      "lugar": "gym",
+      "plano": "david:cuerpo",
+      "texto": "Dos años.",
+      "habla": "narrador",
+      "cartel": "AÑO 2",
+      "caras": {
+        "david": "esfuerzo"
+      },
+      "poses": {
+        "david": "curl"
+      },
+      "musculo": {
+        "david": 0.5
+      },
+      "posiciones": {
+        "david": [
+          0,
+          0.4,
+          0
+        ]
+      }
+    },
+    {
+      "dur": 1.8,
+      "lugar": "gym",
+      "plano": "espejo",
+      "texto": "Tres años.",
+      "habla": "narrador",
+      "cartel": "AÑO 3",
+      "caras": {
+        "david": "orgulloso"
+      },
+      "poses": {
+        "david": "biceps"
+      },
+      "musculo": {
+        "david": 0.75
+      },
+      "sinPolera": {
+        "david": true
+      },
+      "posiciones": {
+        "david": [
+          0,
+          0.4,
+          3.14159
+        ]
+      }
+    },
+    {
+      "dur": 2.6,
       "lugar": "pieza",
       "plano": "pantalla",
-      "cartel": "AGOSTO 2015",
+      "texto": "En 2015 subió su transformación de tres años…",
       "habla": "narrador",
-      "texto": "En 2015 publicó su transformación de tres años…",
+      "seccion": "climax",
+      "cartel": "AGOSTO 2015",
       "pantalla": {
         "titulo": "Transformación de 3 años",
         "vistas_desde": 0,
@@ -306,11 +452,11 @@
       }
     },
     {
-      "dur": 3.4,
+      "dur": 2.8,
       "lugar": "pieza",
       "plano": "pantalla",
+      "texto": "…y le dio la vuelta al mundo. Más de 51 millones de vistas.",
       "habla": "narrador",
-      "texto": "…y el video explotó: más de 51 millones de vistas.",
       "pantalla": {
         "titulo": "Transformación de 3 años",
         "vistas_desde": 2400000,
@@ -318,10 +464,9 @@
       }
     },
     {
-      "dur": 2.6,
+      "dur": 1.8,
       "lugar": "pieza",
       "plano": "david",
-      "texto": "",
       "caras": {
         "david": "sorpresa"
       },
@@ -329,22 +474,31 @@
         "david": "computador"
       },
       "musculo": {
-        "david": 0.75
+        "david": 0.8
+      },
+      "sinPolera": {
+        "david": false
       },
       "angulo": 1.25
     },
     {
-      "dur": 3.8,
+      "dur": 3.0,
       "lugar": "gym",
       "plano": "david:cuerpo",
-      "flash": true,
+      "texto": "El flaco del que se burlaban… se convirtió en uno de los físicos más famosos del mundo.",
       "habla": "narrador",
-      "texto": "El flaco del que se burlaban se volvió uno de los físicos más famosos del mundo.",
+      "flash": true,
       "caras": {
         "david": "orgulloso"
       },
       "poses": {
         "david": "biceps"
+      },
+      "musculo": {
+        "david": 1
+      },
+      "sinPolera": {
+        "david": true
       },
       "posiciones": {
         "david": [
@@ -352,57 +506,80 @@
           0.4,
           0
         ]
-      },
-      "musculo": {
-        "david": 1
-      },
-      "sinPolera": {
-        "david": true
       }
     },
     {
-      "dur": 3.6,
+      "dur": 3.0,
       "lugar": "escenario",
       "plano": "general",
+      "texto": "Y en 2023, Gymshark lo nombró su director creativo de levantamiento.",
+      "habla": "narrador",
       "flashes": true,
       "cartel": "2023",
-      "habla": "narrador",
-      "texto": "Y en 2023, Gymshark lo nombró su director creativo de levantamiento.",
       "caras": {
         "david": "feliz"
-      },
-      "musculo": {
-        "david": 1
-      },
-      "sinPolera": {
-        "david": true
       }
     },
     {
-      "dur": 3.6,
+      "dur": 2.6,
       "lugar": "escenario",
       "plano": "david",
+      "texto": "Él no empezó con ventaja. Empezó con una espalda débil.",
       "habla": "narrador",
-      "texto": "Todo empezó con una espalda débil… y las ganas de no rendirse.",
+      "seccion": "final",
       "caras": {
         "david": "orgulloso"
       }
     },
     {
-      "dur": 3.0,
+      "dur": 2.4,
+      "lugar": "gym",
+      "plano": "general",
+      "texto": "Tu historia también empieza con un primer día.",
+      "habla": "narrador",
+      "transicion": "fundido",
+      "poses": {
+        "david": "curl"
+      },
+      "caras": {
+        "david": "determinado"
+      },
+      "sinPolera": {
+        "david": false
+      },
+      "musculo": {
+        "david": 0.1
+      }
+    },
+    {
+      "dur": 2.4,
+      "lugar": "gym",
+      "plano": "david",
+      "texto": "¿Y si hoy es el tuyo?",
+      "habla": "narrador",
+      "caras": {
+        "david": "sonrisa"
+      }
+    },
+    {
+      "dur": 3.2,
       "lugar": "gym",
       "plano": "general",
       "texto": "¿De quién hacemos la próxima historia?",
       "poses": {
         "david": "biceps"
       },
-      "posiciones": {
-        "david": [
-          0,
-          0.4,
-          0
-        ]
+      "musculo": {
+        "david": 1
+      },
+      "sinPolera": {
+        "david": true
+      },
+      "caras": {
+        "david": "feliz"
       }
     }
-  ]
+  ],
+  "musica_original": true,
+  "volumen_musica": 0.3
 }
