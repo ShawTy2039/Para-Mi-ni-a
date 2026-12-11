@@ -581,5 +581,10 @@
     }
   ],
   "musica_original": true,
-  "volumen_musica": 0.3
+  "volumen_musica": 0.3,
+  "cancion": {
+    "archivo": "musica/canciones/david-laid.wav",
+    "entra_en": "climax",
+    "volumen": 0.42
+  }
 }

@@ -222,6 +222,18 @@ function mezclar(video, clips, dur, conMusica, salida) {
     const r = spawnSync('python3', ['-I', path.join(raiz, 'musica', 'generar.py'), plan, wavM], { stdio: 'inherit' });
     if (r.status !== 0) throw new Error('No se pudo generar la música');
     musicaActual = wavM; volMusicaActual = datos.volumen_musica ?? 0.32; musicaDesdeActual = 0;
+    const can = datos.cancion;
+    if (can && can.archivo) {
+      // una canción entra en una sección (p. ej. el clímax) y reemplaza la música generada
+      const tIn = (secciones.find(x => x[0] === (can.entra_en || 'climax')) || [0, 0])[1];
+      const wavC = path.join(TMP, nombre + '-musica-cancion.wav'), ms = Math.round(tIn * 1000);
+      const g = ((can.volumen ?? 0.45) / volMusicaActual).toFixed(3);
+      ffmpeg(['-i', wavM, '-ss', String(can.desde ?? 0), '-i', path.resolve(raiz, can.archivo), '-filter_complex',
+        `[0:a]afade=t=out:st=${Math.max(0, tIn - 0.4).toFixed(2)}:d=1.2[a];` +
+        `[1:a]aresample=44100,aformat=channel_layouts=stereo,volume=${g},afade=t=in:st=0:d=0.3,adelay=${ms}|${ms}[b];` +
+        `[a][b]amix=inputs=2:normalize=0:duration=first,apad=whole_dur=${dur.toFixed(2)}[o]`, '-map', '[o]', '-t', dur.toFixed(2), wavC]);
+      musicaActual = wavC;
+    }
     mezclar(videoMudo, clips, dur, false, path.join(SAL, `${nombre}-solo-voces.mp4`));
     mezclar(videoMudo, clips, dur, true, salida);
   } else {
