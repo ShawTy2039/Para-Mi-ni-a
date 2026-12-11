@@ -514,7 +514,7 @@ function crearPersonaje(cfg, seed) {
   const fase = r() * 10;
   return {
     raiz, torso, cabeza, craneo, brazos,
-    actualizar(t, { expr, hablando, hablaInicio, mirar, brillo, pose }) {
+    actualizar(t, { expr, hablando, hablaInicio, apertura, mirar, brillo, pose }) {
       const e = EXPRESIONES[expr] || EXPRESIONES.neutral;
       torso.position.y = 0.82 + 0.006 * Math.sin(t * 2.3 + fase);
       // hacia dónde mira
@@ -530,7 +530,7 @@ function crearPersonaje(cfg, seed) {
       lagr.forEach(({ m, s }) => { m.visible = !!e.lagrimas; const k = (t * 0.45 + (s > 0 ? 0.5 : 0)) % 1;
         const { p } = sobreCabeza(s * 0.12, -0.04 - k * 0.14, 0.006); m.position.copy(p); m.material.opacity = 0.9 * (1 - k); });
       Object.values(bocas).forEach(b => b.visible = false);
-      if (hablando) { const tt = t - hablaInicio; const a = clamp01(Math.abs(Math.sin(tt * 11)) * 0.8 + 0.25 * Math.sin(tt * 23.3) + 0.1);
+      if (hablando) { const tt = t - hablaInicio; const a = apertura ?? clamp01(Math.abs(Math.sin(tt * 11)) * 0.8 + 0.25 * Math.sin(tt * 23.3) + 0.1);
         bocas.habla.visible = true; bocas.habla.scale.set(1, 0.3 + a * 0.9, 1); }
       else bocas[e.boca].visible = true;
       // corazón
@@ -607,8 +607,13 @@ function cuadro(t) {
     // vaivén del auto
     auto.a.position.y = v ? 0.012 * Math.sin(t * 11) + 0.008 * Math.sin(t * 17.3) : 0;
     for (const [n, { pj, rol }] of Object.entries(auto.gente)) {
-      const hablando = e.habla === n && e.texto && te < Math.min(e.dur - 0.2, 0.3 + e.texto.length * 0.06);
-      pj.actualizar(t, { expr: st.caras[n] || 'neutral', hablando, hablaInicio: e.ini, mirar: st.miradas[n] || 'camino', brillo: st.brillo[n] ?? 1, pose: rol === 'conductor' ? 'volante' : 'regazo' });
+      let hablando = e.habla === n && e.texto && te < Math.min(e.dur - 0.2, 0.3 + e.texto.length * 0.06), apertura = null;
+      if (e.voz && e.habla === n) { // boca sincronizada con el volumen real de la voz
+        const tv = te - e.voz.inicio, k = Math.floor(tv * e.voz.fps);
+        hablando = tv >= 0 && k < e.voz.env.length;
+        if (hablando) apertura = e.voz.env[k];
+      }
+      pj.actualizar(t, { expr: st.caras[n] || 'neutral', hablando, hablaInicio: e.ini, apertura, mirar: st.miradas[n] || 'camino', brillo: st.brillo[n] ?? 1, pose: rol === 'conductor' ? 'volante' : 'regazo' });
     }
     const sacudida = new THREE.Vector3(0.006 * Math.sin(t * 1.7), 0.006 * Math.sin(t * 2.3 + 1) + (v ? 0.004 * Math.sin(t * 13) : 0), 0);
     const pl = e.plano || 'dos';

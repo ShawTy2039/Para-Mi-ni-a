@@ -1,2 +1,4 @@
 node_modules/
 salida/
+voces/*.onnx
+voces/*.onnx.json

@@ -30,6 +30,27 @@ Campos propios del modo cine:
   `brillo` (0 a 1: qué tan fuerte late el corazón), `flashback` + `rotulo`,
   `transicion: "fundido"`, `tarjeta` (`linea1`, `linea2`, `linea3`) y `outro`
 
+## Voces 🎙️
+
+Si el guion tiene `voces`, cada frase se dice en voz alta (Piper, sin internet una vez descargadas),
+la escena se alarga sola si la frase no cabe y la boca se mueve según el volumen real de la voz.
+
+```json
+"voces": {
+  "el":   { "modelo": "es_MX-ald-medium",   "velocidad": 1.05 },
+  "ella": { "modelo": "es_AR-daniela-high", "velocidad": 1.0 },
+  "ex":   { "modelo": "es_MX-claude-high" }
+}
+```
+
+- Voces disponibles: `es_MX-ald-medium` (hombre), `es_AR-daniela-high` (mujer), `es_MX-claude-high`
+  (mujer), `es_ES-sharvard-medium` (con `"hablante": 0` hombre, `1` mujer). Descárgalas con
+  `bash voces/descargar.sh`.
+- `velocidad`: más alto = habla más lento. Las caras tristes hablan un poco más lento solas.
+- Con `--musica cancion.mp3` sale además `nombre-con-musica.mp4`: la canción baja sola cuando
+  hablan. `--musica-desde 30` parte la canción en el segundo 30; `--volumen-musica 0.35`.
+- `--sin-render` rehace solo el audio sin volver a renderizar el video (rápido).
+
 ## Guiones incluidos
 
 | Guion | Fondo | Tipo |

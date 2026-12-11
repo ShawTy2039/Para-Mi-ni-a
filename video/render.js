@@ -1,27 +1,97 @@
 // Uso:
-//   node render.js guiones/el-reloj.json            -> salida/el-reloj.mp4
-//   node render.js guiones/el-reloj.json --musica cancion.mp3
-//   node render.js guiones/el-reloj.json --vista     -> solo capturas de prueba (rápido)
-//   node render.js guion.json --vista --tiempos 1,5.5,10  -> capturas en esos segundos
-//   Opciones: --fps 30  --ancho 1080  (alto = ancho * 16/9)
+//   node render.js guiones/otra-noche-miami.json                 -> salida/otra-noche-miami.mp4 (con voces)
+//   node render.js guiones/otra-noche-miami.json --musica c.mp3  -> además salida/otra-noche-miami-con-musica.mp4
+//   node render.js guiones/x.json --musica c.mp3 --sin-render    -> reusa el video ya hecho y solo rehace el audio
+//   node render.js guiones/x.json --vista [--tiempos 1,5.5,10]   -> capturas de prueba (rápido)
+//   Opciones: --fps 30  --ancho 1080  --volumen-musica 0.35  --musica-desde 12 (segundo donde parte la canción)
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { spawn } = require('child_process');
+const crypto = require('crypto');
+const { spawn, spawnSync } = require('child_process');
 const { chromium } = require('playwright');
 
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1] : d; };
-const guion = args.find(a => a.endsWith('.json')) || 'guiones/el-reloj.json';
+const guion = args.find(a => a.endsWith('.json')) || 'guiones/otra-noche-miami.json';
 const FPS = +opt('fps', 30);
 const ANCHO = +opt('ancho', 1080);
 const ALTO = Math.round(ANCHO * 16 / 9 / 2) * 2;
 const musica = opt('musica', null);
+const volMusica = +opt('volumen-musica', 0.35);
+const musicaDesde = +opt('musica-desde', 0);
 const vista = args.includes('--vista');
+const sinRender = args.includes('--sin-render');
 const raiz = __dirname;
 const nombre = path.basename(guion, '.json');
-fs.mkdirSync(path.join(raiz, 'salida'), { recursive: true });
+const SAL = path.join(raiz, 'salida'), TMP = path.join(SAL, '.tmp'), CACHE = path.join(SAL, '.voces');
+for (const d of [SAL, TMP, CACHE]) fs.mkdirSync(d, { recursive: true });
 
+// ---------------- voces ----------------
+const VOZ_INICIO = 0.22;   // segundos después del corte en que empieza a hablar
+const VOZ_COLA = 0.45;     // silencio después de la frase antes del siguiente corte
+const RITMO = { triste: 1.12, lagrimas: 1.18, pensativo: 1.1, enojo: 0.93, feliz: 0.97, risa: 0.95, sorpresa: 0.95 };
+
+function leerWav(f) {
+  const b = fs.readFileSync(f);
+  let o = 12, sr = 22050, datos = null;
+  while (o < b.length - 8) {
+    const id = b.toString('ascii', o, o + 4), len = b.readUInt32LE(o + 4);
+    if (id === 'fmt ') sr = b.readUInt32LE(o + 12);
+    if (id === 'data') { datos = new Int16Array(b.buffer.slice(b.byteOffset + o + 8, b.byteOffset + o + 8 + len)); break; }
+    o += 8 + len;
+  }
+  return { sr, muestras: datos };
+}
+function envolvente({ sr, muestras }, fps) {
+  const ventana = Math.round(sr / fps), rms = [];
+  for (let i = 0; i < muestras.length; i += ventana) {
+    let s = 0, n = 0; for (let k = i; k < Math.min(i + ventana, muestras.length); k++) { s += muestras[k] * muestras[k]; n++; }
+    rms.push(Math.sqrt(s / Math.max(1, n)));
+  }
+  const ord = [...rms].sort((a, b) => a - b), p90 = ord[Math.floor(ord.length * 0.9)] || 1;
+  const env = rms.map(v => Math.min(1, Math.sqrt(v / p90) * 0.95));
+  return env.map((v, i) => +(((env[i - 1] ?? v) + 2 * v + (env[i + 1] ?? v)) / 4).toFixed(3)); // suavizado
+}
+function generarVoz(texto, cfg, ritmo) {
+  const modelo = path.join(raiz, 'voces', cfg.modelo + '.onnx');
+  if (!fs.existsSync(modelo)) throw new Error(`No encuentro la voz ${modelo}`);
+  const largo = ((cfg.velocidad ?? 1) * ritmo).toFixed(3);
+  const clave = crypto.createHash('md5').update([texto, cfg.modelo, cfg.hablante ?? '', largo].join('|')).digest('hex').slice(0, 12);
+  const wav = path.join(CACHE, clave + '.wav');
+  if (!fs.existsSync(wav)) {
+    const a = ['-m', 'piper', '-m', modelo, '-f', wav, '--length-scale', largo, '--sentence-silence', '0'];
+    if (cfg.hablante != null) a.push('-s', String(cfg.hablante));
+    const r = spawnSync('python3', a, { input: texto, encoding: 'utf8' });
+    if (r.status !== 0 || !fs.existsSync(wav)) throw new Error('piper falló: ' + r.stderr);
+    // recorta silencio al inicio y al final
+    const rec = wav.replace('.wav', '-r.wav');
+    spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', wav, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', rec]);
+    fs.renameSync(rec, wav);
+  }
+  return wav;
+}
+function procesarVoces(datos) {
+  if (!datos.voces) return { datos, clips: [] };
+  const caras = {}, clips = [];
+  let t = 0;
+  for (const e of datos.escenas) {
+    Object.assign(caras, e.caras || {});
+    const cfg = e.habla && e.texto && datos.voces[e.habla];
+    if (cfg) {
+      const texto = e.texto.replace(/\.\.\./g, '…');
+      const wav = generarVoz(texto, cfg, RITMO[caras[e.habla]] || 1);
+      const w = leerWav(wav), dv = w.muestras.length / w.sr;
+      e.dur = Math.max(e.dur, VOZ_INICIO + dv + VOZ_COLA);
+      e.voz = { inicio: VOZ_INICIO, fps: FPS, env: envolvente(w, FPS) };
+      clips.push({ wav, en: t + VOZ_INICIO });
+    }
+    t += e.dur;
+  }
+  return { datos, clips, total: t };
+}
+
+// ---------------- servidor local ----------------
 const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
 const server = http.createServer((req, res) => {
   const f = path.join(raiz, decodeURIComponent(req.url.split('?')[0]));
@@ -30,37 +100,63 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(f).pipe(res);
 });
 
-(async () => {
-  await new Promise(r => server.listen(0, r));
-  const datos = JSON.parse(fs.readFileSync(path.join(raiz, guion), 'utf8'));
-  const html = datos.motor === 'cine' ? 'escena-cine.html' : 'escena.html';
-  const url = `http://127.0.0.1:${server.address().port}/${html}?render&guion=${encodeURIComponent(guion)}`;
-  const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const page = await browser.newPage({ viewport: { width: ANCHO, height: ALTO }, deviceScaleFactor: 1 });
-  page.on('pageerror', e => console.error('Error en la escena:', e.message));
-  await page.goto(url);
-  await page.waitForFunction('window.LISTO === true', null, { timeout: 60000 });
-  const dur = await page.evaluate('window.DURACION');
+function ffmpeg(a) { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...a], { stdio: ['ignore', 'inherit', 'inherit'] }); if (r.status !== 0) throw new Error('ffmpeg falló'); }
 
-  if (vista) {
-    const tiempos = opt('tiempos', null);
-    const lista = tiempos ? tiempos.split(',').map(Number) : Array.from({ length: 8 }, (_, i) => (i + 0.5) * dur / 8);
-    const n = lista.length;
-    for (let i = 0; i < n; i++) {
-      const t = lista[i];
-      await page.evaluate(t => window.renderFrame(t), t);
-      await page.screenshot({ path: path.join(raiz, 'salida', `${nombre}-vista-${i + 1}.png`) });
-      console.log('t=' + t.toFixed(1));
-    }
-    console.log(`Listo: ${n} capturas en salida/`);
+function mezclar(video, clips, dur, conMusica, salida) {
+  const ent = ['-i', video], fil = [];
+  clips.forEach(c => ent.push('-i', c.wav));
+  clips.forEach((c, i) => { const ms = Math.round(c.en * 1000); fil.push(`[${i + 1}:a]aresample=44100,aformat=channel_layouts=stereo,adelay=${ms}|${ms}[v${i}]`); });
+  let voces = null;
+  if (clips.length) { fil.push(`${clips.map((_, i) => `[v${i}]`).join('')}amix=inputs=${clips.length}:normalize=0,volume=1.5,apad=whole_dur=${dur.toFixed(2)}[voces]`); voces = '[voces]'; }
+  let final;
+  if (conMusica) {
+    const m = clips.length + 1;
+    ent.push('-ss', String(musicaDesde), '-i', musica);
+    fil.push(`[${m}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${volMusica},afade=t=in:st=0:d=1,afade=t=out:st=${Math.max(0, dur - 2.5).toFixed(2)}:d=2.5,apad=whole_dur=${dur.toFixed(2)}[mus]`);
+    if (voces) {
+      fil.push(`[voces]asplit=2[vz1][vz2]`, `[mus][vz1]sidechaincompress=threshold=0.04:ratio=5:attack=30:release=400[musb]`, `[musb][vz2]amix=inputs=2:normalize=0,alimiter=limit=0.95[out]`);
+    } else fil.push(`[mus]anull[out]`);
+    final = '[out]';
+  } else if (voces) { fil.push(`[voces]alimiter=limit=0.95[out]`); final = '[out]'; }
+  if (!final) { fs.copyFileSync(video, salida); return; }
+  ffmpeg([...ent, '-filter_complex', fil.join(';'), '-map', '0:v', '-map', final, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', dur.toFixed(2), '-movflags', '+faststart', salida]);
+}
+
+(async () => {
+  const original = JSON.parse(fs.readFileSync(path.join(raiz, guion), 'utf8'));
+  const { datos, clips } = procesarVoces(JSON.parse(JSON.stringify(original)));
+  const procesado = path.join(TMP, nombre + '.json');
+  fs.writeFileSync(procesado, JSON.stringify(datos));
+  const rel = path.relative(raiz, procesado).split(path.sep).join('/');
+  if (clips.length) console.log(`Voces: ${clips.length} frases generadas`);
+
+  const videoMudo = path.join(TMP, nombre + '-mudo.mp4');
+  let dur;
+  if (sinRender && fs.existsSync(videoMudo) && !vista) {
+    dur = datos.escenas.reduce((a, e) => a + e.dur, 0);
   } else {
-    const salida = path.join(raiz, 'salida', `${nombre}.mp4`);
-    const ff = ['-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-'];
-    if (musica) ff.push('-i', musica);
-    ff.push('-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', '-movflags', '+faststart');
-    if (musica) ff.push('-c:a', 'aac', '-b:a', '192k', '-af', `afade=t=out:st=${Math.max(0, dur - 1.5)}:d=1.5`, '-shortest');
-    ff.push(salida);
-    const proc = spawn('ffmpeg', ff, { stdio: ['pipe', 'ignore', 'inherit'] });
+    await new Promise(r => server.listen(0, r));
+    const html = datos.motor === 'cine' ? 'escena-cine.html' : 'escena.html';
+    const url = `http://127.0.0.1:${server.address().port}/${html}?render&guion=${encodeURIComponent(rel)}`;
+    const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+    const page = await browser.newPage({ viewport: { width: ANCHO, height: ALTO }, deviceScaleFactor: 1 });
+    page.on('pageerror', e => console.error('Error en la escena:', e.message));
+    await page.goto(url);
+    await page.waitForFunction('window.LISTO === true', null, { timeout: 60000 });
+    dur = await page.evaluate('window.DURACION');
+
+    if (vista) {
+      const tiempos = opt('tiempos', null);
+      const lista = tiempos ? tiempos.split(',').map(Number) : Array.from({ length: 8 }, (_, i) => (i + 0.5) * dur / 8);
+      for (let i = 0; i < lista.length; i++) {
+        await page.evaluate(t => window.renderFrame(t), lista[i]);
+        await page.screenshot({ path: path.join(SAL, `${nombre}-vista-${i + 1}.png`) });
+      }
+      console.log(`Listo: ${lista.length} capturas en salida/ (duración ${dur.toFixed(1)} s)`);
+      await browser.close(); server.close(); return;
+    }
+    const proc = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
+      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', videoMudo], { stdio: ['pipe', 'ignore', 'inherit'] });
     const total = Math.round(dur * FPS);
     for (let i = 0; i < total; i++) {
       await page.evaluate(t => window.renderFrame(t), i / FPS);
@@ -70,8 +166,15 @@ const server = http.createServer((req, res) => {
     }
     proc.stdin.end();
     await new Promise(r => proc.on('close', r));
-    console.log(`\rListo: ${salida}`);
+    await browser.close(); server.close();
   }
-  await browser.close();
-  server.close();
+
+  const salida = path.join(SAL, `${nombre}.mp4`);
+  mezclar(videoMudo, clips, dur, false, salida);
+  console.log(`\rListo: ${salida}`);
+  if (musica) {
+    const conM = path.join(SAL, `${nombre}-con-musica.mp4`);
+    mezclar(videoMudo, clips, dur, true, conM);
+    console.log(`Listo: ${conM}`);
+  }
 })();

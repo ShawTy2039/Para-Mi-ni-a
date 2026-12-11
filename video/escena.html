@@ -360,7 +360,7 @@ function crearPersonaje(cfg, seed) {
   return {
     raiz, torso, cabeza, brazos, cfg,
     // estado por cuadro
-    actualizar(t, { expr, hablando, hablaInicio, mirarX, inclinar, giroBase }) {
+    actualizar(t, { expr, hablando, hablaInicio, apertura, mirarX, inclinar, giroBase }) {
       const e = EXPRESIONES[expr] || EXPRESIONES.neutral;
       // respiración / balanceo
       torso.position.y = 0.9 + 0.012 * Math.sin(t * 2.2 + fase);
@@ -392,7 +392,7 @@ function crearPersonaje(cfg, seed) {
       for (const b of Object.values(bocas)) b.visible = false;
       if (hablando) {
         const tt = t - hablaInicio;
-        const a = clamp01(Math.abs(Math.sin(tt * 11)) * 0.8 + 0.25 * Math.sin(tt * 23.3) + 0.1);
+        const a = apertura ?? clamp01(Math.abs(Math.sin(tt * 11)) * 0.8 + 0.25 * Math.sin(tt * 23.3) + 0.1);
         bocas.habla.visible = true;
         bocas.habla.scale.set(e.boca === 'grande' ? 1.25 : 1, 0.25 + a * 0.85, 1);
       } else {
@@ -462,10 +462,11 @@ function cuadro(t) {
     pj.raiz.visible = !(e.ocultar || []).includes(n);
     const otro = nombres.find(m => m !== n);
     const giro = otro ? -s * 0.35 : 0;
-    const hablando = e.habla === n && e.texto && (t - e.ini) < Math.min(e.dur - 0.25, 0.35 + e.texto.length * 0.065);
+    let hablando = e.habla === n && e.texto && (t - e.ini) < Math.min(e.dur - 0.25, 0.35 + e.texto.length * 0.065), apertura = null;
+    if (e.voz && e.habla === n) { const tv = t - e.ini - e.voz.inicio, k = Math.floor(tv * e.voz.fps); hablando = tv >= 0 && k < e.voz.env.length; if (hablando) apertura = e.voz.env[k]; }
     pj.actualizar(t, {
       expr: (e.juntos && caras[n] === 'feliz' && i === 0) ? 'enamorado' : (caras[n] || 'neutral'),
-      hablando, hablaInicio: e.ini, mirarX: -s,
+      hablando, hablaInicio: e.ini, apertura, mirarX: -s,
       inclinar: s * 0.1 * kJ, giroBase: lerp(giro, giro * 0.5, kJ),
     });
   });
