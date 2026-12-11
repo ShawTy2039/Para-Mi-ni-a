@@ -3,6 +3,7 @@
 //   node render.js guiones/otra-noche-miami.json --musica c.mp3  -> además salida/otra-noche-miami-con-musica.mp4
 //   node render.js guiones/x.json --musica c.mp3 --sin-render    -> reusa el video ya hecho y solo rehace el audio
 //   node render.js guiones/x.json --vista [--tiempos 1,5.5,10]   -> capturas de prueba (rápido)
+//   --quitar-voces-musica  -> le quita a la canción lo que suena al centro (voces), deja la música
 //   Opciones: --fps 30  --ancho 1080  --volumen-musica 0.35  --musica-desde 12 (segundo donde parte la canción)
 const http = require('http');
 const fs = require('fs');
@@ -22,6 +23,7 @@ const volMusica = +opt('volumen-musica', 0.35);
 const musicaDesde = +opt('musica-desde', 0);
 const vista = args.includes('--vista');
 const sinRender = args.includes('--sin-render');
+const quitarVocesMusica = args.includes('--quitar-voces-musica'); // deja solo lo que no está al centro (sin voces)
 const raiz = __dirname;
 const nombre = path.basename(guion, '.json');
 const SAL = path.join(raiz, 'salida'), TMP = path.join(SAL, '.tmp'), CACHE = path.join(SAL, '.voces');
@@ -100,19 +102,25 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(f).pipe(res);
 });
 
+function volumenMedio(wav) {
+  const r = spawnSync('ffmpeg', ['-i', wav, '-af', 'volumedetect', '-f', 'null', '-'], { encoding: 'utf8' });
+  const m = /mean_volume: (-?[\d.]+) dB/.exec(r.stderr); return m ? +m[1] : -20;
+}
 function ffmpeg(a) { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...a], { stdio: ['ignore', 'inherit', 'inherit'] }); if (r.status !== 0) throw new Error('ffmpeg falló'); }
 
 function mezclar(video, clips, dur, conMusica, salida) {
   const ent = ['-i', video], fil = [];
   clips.forEach(c => ent.push('-i', c.wav));
-  clips.forEach((c, i) => { const ms = Math.round(c.en * 1000); fil.push(`[${i + 1}:a]aresample=44100,aformat=channel_layouts=stereo,adelay=${ms}|${ms}[v${i}]`); });
+  clips.forEach((c, i) => { const ms = Math.round(c.en * 1000), g = (-17 - volumenMedio(c.wav)).toFixed(1); // todas las voces al mismo volumen
+    fil.push(`[${i + 1}:a]volume=${g}dB,aresample=44100,aformat=channel_layouts=stereo,adelay=${ms}|${ms}[v${i}]`); });
   let voces = null;
-  if (clips.length) { fil.push(`${clips.map((_, i) => `[v${i}]`).join('')}amix=inputs=${clips.length}:normalize=0,volume=1.5,apad=whole_dur=${dur.toFixed(2)}[voces]`); voces = '[voces]'; }
+  if (clips.length) { fil.push(`${clips.map((_, i) => `[v${i}]`).join('')}amix=inputs=${clips.length}:normalize=0,apad=whole_dur=${dur.toFixed(2)}[voces]`); voces = '[voces]'; }
   let final;
   if (conMusica) {
     const m = clips.length + 1;
     ent.push('-ss', String(musicaDesde), '-i', musica);
-    fil.push(`[${m}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${volMusica},afade=t=in:st=0:d=1,afade=t=out:st=${Math.max(0, dur - 2.5).toFixed(2)}:d=2.5,apad=whole_dur=${dur.toFixed(2)}[mus]`);
+    const sinVoz = quitarVocesMusica ? 'pan=stereo|c0=c0-c1|c1=c1-c0,volume=9dB,' : '';
+    fil.push(`[${m}:a]aresample=44100,aformat=channel_layouts=stereo,${sinVoz}volume=${volMusica},afade=t=in:st=0:d=1,afade=t=out:st=${Math.max(0, dur - 2.5).toFixed(2)}:d=2.5,apad=whole_dur=${dur.toFixed(2)}[mus]`);
     if (voces) {
       fil.push(`[voces]asplit=2[vz1][vz2]`, `[mus][vz1]sidechaincompress=threshold=0.04:ratio=5:attack=30:release=400[musb]`, `[musb][vz2]amix=inputs=2:normalize=0,alimiter=limit=0.95[out]`);
     } else fil.push(`[mus]anull[out]`);
