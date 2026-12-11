@@ -1,0 +1,41 @@
+{
+  "motor": "cine",
+  "titulo": "Otra noche en Miami",
+  "marca": "sígueme",
+  "usuario": "",
+  "cancion": { "titulo": "Otra Noche en Miami", "artista": "Bad Bunny", "hora": "11:33", "ampm": "p. m." },
+  "personajes": {
+    "el":   { "piel": "#c98d66", "pelo": "#1c1512", "peinado": "rizado", "ropa": "#16161d", "interior": "#f2f2f2", "pantalon": "#16161d", "corazon": "#7fc8ff" },
+    "ella": { "piel": "#d9a07a", "pelo": "#24180f", "peinado": "largo", "ropa": "#f4a7c0", "volantes": "#ffe3ec", "pantalon": "#f4a7c0", "corazon": "#ff6fa8", "pestanas": true, "aretes": true },
+    "ex":   { "piel": "#f0c2a0", "pelo": "#a8592e", "peinado": "ondulado", "ropa": "#f1cdb5", "volantes": "#fff1e6", "pantalon": "#e8d6c4", "corazon": "#ffb37a", "pestanas": true }
+  },
+  "autos": {
+    "nuevo": { "tipo": "convertible", "color": "#1f4d3c", "lugar": "miami", "conductor": "el", "copiloto": "ella", "velocidad": 11 },
+    "viejo": { "tipo": "viejo", "color": "#6f8792", "asientos": "#cdbfa8", "lugar": "lluvia", "conductor": "el", "copiloto": "ex", "velocidad": 0 }
+  },
+  "escenas": [
+    { "dur": 3.2, "plano": "exterior", "texto": "" },
+    { "dur": 2.2, "plano": "reloj", "texto": "" },
+    { "dur": 2.8, "plano": "copiloto", "habla": "ella", "texto": "¿y a dónde vamos hoy?", "caras": { "ella": "feliz", "el": "neutral" }, "miradas": { "ella": "otro", "el": "camino" } },
+    { "dur": 2.6, "plano": "conductor", "habla": "el", "texto": "a donde tú quieras.", "caras": { "el": "neutral" } },
+    { "dur": 2.8, "plano": "copiloto", "habla": "ella", "texto": "siempre dices lo mismo.", "caras": { "ella": "sospecha" } },
+    { "dur": 2.6, "plano": "dos", "texto": "", "caras": { "el": "pensativo" }, "brillo": { "el": 0.35 } },
+
+    { "dur": 3.2, "auto": "viejo", "plano": "dos", "flashback": true, "transicion": "fundido", "rotulo": "antes del dinero",
+      "habla": "ex", "texto": "¿y si nunca nos va bien?", "caras": { "ex": "feliz", "el": "feliz" }, "miradas": { "ex": "otro", "el": "otro" }, "brillo": { "el": 0.6, "ex": 0.6 } },
+    { "dur": 3.2, "auto": "viejo", "plano": "conductor", "flashback": true, "rotulo": "antes del dinero",
+      "habla": "el", "texto": "igual te voy a llevar a todos lados.", "caras": { "el": "feliz" } },
+    { "dur": 2.8, "auto": "viejo", "plano": "copiloto", "flashback": true, "rotulo": "antes del dinero",
+      "habla": "ex", "texto": "aunque sea en este carro.", "caras": { "ex": "risa" } },
+
+    { "dur": 2.4, "auto": "nuevo", "plano": "copiloto", "transicion": "fundido", "habla": "ella", "texto": "¿estás bien?",
+      "caras": { "ella": "neutral", "el": "pensativo" }, "miradas": { "el": "camino" }, "brillo": { "el": 0.35 } },
+    { "dur": 3.0, "plano": "conductor", "habla": "el", "texto": "sí. solo me acordé de alguien.", "caras": { "el": "triste" } },
+    { "dur": 2.0, "plano": "copiloto", "habla": "ella", "texto": "¿de quién?", "caras": { "ella": "sorpresa" } },
+    { "dur": 3.6, "plano": "conductor", "habla": "el", "texto": "de la que me quiso cuando no tenía nada.", "caras": { "el": "lagrimas" }, "brillo": { "el": 0.12 } },
+    { "dur": 2.6, "plano": "copiloto", "texto": "", "caras": { "ella": "triste" }, "miradas": { "ella": "lejos" }, "brillo": { "ella": 0.3 } },
+    { "dur": 3.6, "plano": "trasero", "texto": "otra noche más." },
+    { "dur": 5.0, "plano": "calle", "tarjeta": { "linea1": "me compré todo lo que soñaba.", "linea2": "menos a quien soñaba conmigo.", "linea3": "para quien sigue buscando a la misma persona en todas" } },
+    { "dur": 3.6, "outro": true, "texto": "otra noche" }
+  ]
+}

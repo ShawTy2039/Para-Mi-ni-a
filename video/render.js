@@ -2,6 +2,7 @@
 //   node render.js guiones/el-reloj.json            -> salida/el-reloj.mp4
 //   node render.js guiones/el-reloj.json --musica cancion.mp3
 //   node render.js guiones/el-reloj.json --vista     -> solo capturas de prueba (rápido)
+//   node render.js guion.json --vista --tiempos 1,5.5,10  -> capturas en esos segundos
 //   Opciones: --fps 30  --ancho 1080  (alto = ancho * 16/9)
 const http = require('http');
 const fs = require('fs');
@@ -31,7 +32,9 @@ const server = http.createServer((req, res) => {
 
 (async () => {
   await new Promise(r => server.listen(0, r));
-  const url = `http://127.0.0.1:${server.address().port}/escena.html?render&guion=${encodeURIComponent(guion)}`;
+  const datos = JSON.parse(fs.readFileSync(path.join(raiz, guion), 'utf8'));
+  const html = datos.motor === 'cine' ? 'escena-cine.html' : 'escena.html';
+  const url = `http://127.0.0.1:${server.address().port}/${html}?render&guion=${encodeURIComponent(guion)}`;
   const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage({ viewport: { width: ANCHO, height: ALTO }, deviceScaleFactor: 1 });
   page.on('pageerror', e => console.error('Error en la escena:', e.message));
@@ -40,11 +43,14 @@ const server = http.createServer((req, res) => {
   const dur = await page.evaluate('window.DURACION');
 
   if (vista) {
-    const n = 8;
+    const tiempos = opt('tiempos', null);
+    const lista = tiempos ? tiempos.split(',').map(Number) : Array.from({ length: 8 }, (_, i) => (i + 0.5) * dur / 8);
+    const n = lista.length;
     for (let i = 0; i < n; i++) {
-      const t = (i + 0.5) * dur / n;
+      const t = lista[i];
       await page.evaluate(t => window.renderFrame(t), t);
       await page.screenshot({ path: path.join(raiz, 'salida', `${nombre}-vista-${i + 1}.png`) });
+      console.log('t=' + t.toFixed(1));
     }
     console.log(`Listo: ${n} capturas en salida/`);
   } else {

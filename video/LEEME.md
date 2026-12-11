@@ -12,6 +12,24 @@ node render.js guiones/otra-noche.json --vista # 8 capturas rápidas para revisa
 node render.js guiones/otra-noche.json --musica audio.mp3   # con un audio tuyo
 ```
 
+## Modo cine (el estilo nuevo) 🌴
+
+`guiones/otra-noche-miami.json` usa `"motor": "cine"`: personajes low-poly, auto convertible
+manejando por Miami de noche, piso mojado con reflejos, desenfoque de fondo, brillo neón,
+corazón que brilla en el pecho, flashback con lluvia, tarjeta final con reproductor y cierre.
+
+Campos propios del modo cine:
+- `marca` (ej. "sígueme") y `usuario` (tu @)
+- `cancion`: `titulo`, `artista`, `hora` (sale en la pantalla del auto y en el reproductor)
+- `personajes`: `piel`, `pelo`, `peinado` (`rizado` / `largo` / `ondulado`), `ropa`, `interior`
+  (camisa bajo el blazer), `volantes`, `corazon` (color), `pestanas`, `aretes`
+- `autos`: cada auto tiene `tipo` (`convertible` / `viejo`), `color`, `lugar` (`miami` / `lluvia`),
+  `conductor`, `copiloto` y `velocidad`
+- escenas: `auto`, `plano` (`exterior`, `reloj`, `dos`, `conductor`, `copiloto`, `trasero`, `calle`),
+  `caras` (además: `risa`, `pensativo`, `lagrimas`), `miradas` (`camino` / `otro` / `lejos`),
+  `brillo` (0 a 1: qué tan fuerte late el corazón), `flashback` + `rotulo`,
+  `transicion: "fundido"`, `tarjeta` (`linea1`, `linea2`, `linea3`) y `outro`
+
 ## Guiones incluidos
 
 | Guion | Fondo | Tipo |
@@ -20,6 +38,7 @@ node render.js guiones/otra-noche.json --musica audio.mp3   # con un audio tuyo
 | `en-linea` | noche | humor de pareja |
 | `los-domingos` | playa | drama con giro final (ella desaparece) |
 | `otra-noche` | miami | inspirado en una canción |
+| `otra-noche-miami` | modo cine | inspirado en una canción, estilo cinematográfico |
 
 ## Videos basados en canciones
 
