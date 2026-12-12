@@ -589,6 +589,7 @@
   ],
   "epilogo": {
     "archivo": "clips/mike-mentzer-edit.mov",
-    "texto_final": "¿De quién hacemos la próxima historia?"
+    "texto_final": "¿De quién hacemos la próxima historia?",
+    "desde": 11.7
   }
 }
