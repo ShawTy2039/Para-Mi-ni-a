@@ -141,10 +141,6 @@
       }
     ]
   },
-  "titulo_fijo": {
-    "texto": "EL ÚNICO CON PUNTAJE PERFECTO",
-    "sub": "La historia de Mike Mentzer"
-  },
   "escenas": [
     {
       "dur": 1.8,
