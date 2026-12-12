@@ -170,7 +170,7 @@ function mezclar(video, clips, dur, conMusica, salida) {
 function agregarEpilogo(video, ep, salida) {
   const clip = path.resolve(raiz, ep.archivo);
   const dc = +spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', clip], { encoding: 'utf8' }).stdout;
-  const dur = Math.min(dc, ep.duracion ?? dc);
+  const desde = ep.desde ?? 0, dur = Math.min(dc - desde, ep.duracion ?? dc);
   let v = `[1:v]split[c1][c2];[c1]scale=${ANCHO}:${ALTO}:force_original_aspect_ratio=increase,crop=${ANCHO}:${ALTO},gblur=sigma=40,eq=brightness=-0.12[fondo];` +
     `[c2]scale=${ANCHO}:-2[fr];[fondo][fr]overlay=0:(H-h)/2,fps=${FPS},format=yuv420p,setsar=1,fade=t=in:st=0:d=0.35:color=white`;
   if (ep.texto_final) {
@@ -187,7 +187,7 @@ function agregarEpilogo(video, ep, salida) {
   v += `,fade=t=out:st=${(dur - 0.6).toFixed(2)}:d=0.6[cv]`;
   const a = `[1:a]aresample=44100,aformat=channel_layouts=stereo,afade=t=out:st=${(dur - 1.2).toFixed(2)}:d=1.2[ca]`;
   const tmp = salida + '.tmp.mp4';
-  ffmpeg(['-i', video, '-t', dur.toFixed(2), '-i', clip, '-filter_complex',
+  ffmpeg(['-i', video, '-ss', String(desde), '-t', dur.toFixed(2), '-i', clip, '-filter_complex',
     `${v};${a};[0:v]setsar=1[mv];[0:a]aresample=44100,aformat=channel_layouts=stereo[ma];[mv][ma][cv][ca]concat=n=2:v=1:a=1[ov][oa]`,
     '-map', '[ov]', '-map', '[oa]', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp]);
   fs.renameSync(tmp, salida);
