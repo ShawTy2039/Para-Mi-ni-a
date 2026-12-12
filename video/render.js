@@ -166,31 +166,78 @@ function mezclar(video, clips, dur, conMusica, salida) {
 }
 
 
-// Epílogo: un clip real (p. ej. un edit con su canción) que se pega al final del video
-function agregarEpilogo(video, ep, salida) {
-  const clip = path.resolve(raiz, ep.archivo);
+// Epílogo: un clip real (p. ej. un edit con su canción) que entra en una frase del narrador.
+// La voz sigue sobre el clip; transición con zoom, destello blanco, subida y golpe.
+function esc(t) { return t.replace(/[\\:']/g, m => '\\' + m).replace(/%/g, '\\%'); }
+function textoDraw(txt, { tam, color = 'white', y, ini, fin, borde = 0.009, espacio = 0 }) {
+  const fs_ = Math.round(ANCHO * tam), a = `if(lt(t,${ini}),0,if(lt(t,${ini + 0.25}),(t-${ini})/0.25,if(lt(t,${fin - 0.3}),1,max(0,(${fin}-t)/0.3))))`;
+  const yy = `${y}+${Math.round(ALTO * 0.012)}*max(0,1-(t-${ini})/0.25)`;
+  return `drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='${esc(txt)}':fontcolor=${color}:fontsize=${fs_}:borderw=${Math.round(ANCHO * borde)}:bordercolor=black@0.85:shadowcolor=black@0.6:shadowx=0:shadowy=${Math.round(ANCHO * 0.006)}:x=(w-tw)/2:y='${yy}':enable='between(t,${ini},${fin})':alpha='${a}'` + (espacio ? `` : '');
+}
+function dosLineas(texto) {
+  const pal = texto.split(' '); if (pal.length < 3) return [texto];
+  let mejor = 1, dif = 1e9;
+  for (let i = 1; i < pal.length; i++) { const d = Math.abs(pal.slice(0, i).join(' ').length - pal.slice(i).join(' ').length); if (d < dif) { dif = d; mejor = i; } }
+  return [pal.slice(0, mejor).join(' '), pal.slice(mejor).join(' ')];
+}
+function finalConEpilogo(videoMudo, clips, datos, conMusica, salida) {
+  const ep = datos.epilogo, clip = path.resolve(raiz, ep.archivo);
   const dc = +spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', clip], { encoding: 'utf8' }).stdout;
-  const desde = ep.desde ?? 0, dur = Math.min(dc - desde, ep.duracion ?? dc);
-  let v = `[1:v]split[c1][c2];[c1]scale=${ANCHO}:${ALTO}:force_original_aspect_ratio=increase,crop=${ANCHO}:${ALTO},gblur=sigma=40,eq=brightness=-0.12[fondo];` +
-    `[c2]scale=${ANCHO}:-2[fr];[fondo][fr]overlay=0:(H-h)/2,fps=${FPS},format=yuv420p,setsar=1,fade=t=in:st=0:d=0.35:color=white`;
+  const desde = ep.desde ?? 0, dClip = Math.min(dc - desde, ep.duracion ?? dc);
+  // dónde entra: en la primera palabra de la escena indicada (por defecto la última con voz)
+  let ini = 0, esc_ = null;
+  datos.escenas.forEach((e, i) => { if (e.voz && e.voz.palabras && (ep.escena == null || ep.escena === i)) esc_ = { e, ini }; ini += e.dur; });
+  if (!esc_) esc_ = { e: datos.escenas[datos.escenas.length - 1], ini: ini - datos.escenas[datos.escenas.length - 1].dur };
+  const pals = esc_.e.voz ? esc_.e.voz.palabras : [];
+  const tPal = i => esc_.ini + esc_.e.voz.inicio + pals[i][0];
+  const C = pals.length ? tPal(0) - 0.04 : esc_.ini;           // momento del golpe
+  const X = 0.5, V0 = C - X / 2;                                  // el clip empieza a verse en V0
+  const tFinVoz = pals.length ? esc_.ini + esc_.e.voz.inicio + pals[pals.length - 1][1] : C;
+  const total = V0 + dClip;
+  // títulos que aparecen cuando el narrador dice cierta palabra
+  let titulos = '';
+  (ep.titulos || []).forEach((ti, k) => {
+    const i = pals.findIndex(p => p[2].toLowerCase().replace(/[^a-záéíóúñ]/g, '').startsWith(ti.palabra.toLowerCase()));
+    const tIn = (i >= 0 ? tPal(i) : C + 0.3 * k) - V0, tOut = tFinVoz - V0 + (ti.queda ?? 1.6);
+    titulos += ',' + textoDraw(ti.texto, { tam: ti.tam ?? 0.1, color: ti.color || 'white', y: `h*${ti.y ?? 0.14}`, ini: +tIn.toFixed(2), fin: +tOut.toFixed(2) });
+  });
+  let finalTxt = '';
   if (ep.texto_final) {
-    // en dos líneas centradas para que no se corte
-    const pal = ep.texto_final.split(' '); let mejor = 1, dif = 1e9;
-    for (let i = 1; i < pal.length; i++) { const d = Math.abs(pal.slice(0, i).join(' ').length - pal.slice(i).join(' ').length); if (d < dif) { dif = d; mejor = i; } }
-    const lineas = pal.length > 2 ? [pal.slice(0, mejor).join(' '), pal.slice(mejor).join(' ')] : [ep.texto_final];
-    const t0 = Math.max(0, dur - (ep.texto_segundos ?? 3.5)).toFixed(2), fs_ = Math.round(ANCHO * 0.07);
-    lineas.forEach((l, i) => {
-      const txt = l.replace(/[\\:']/g, m => '\\' + m);
-      v += `,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='${txt}':fontcolor=white:fontsize=${fs_}:borderw=${Math.round(ANCHO * 0.009)}:bordercolor=black:x=(w-tw)/2:y=h*0.78+${i}*${Math.round(fs_ * 1.25)}:enable='gte(t,${t0})':alpha='min(1,(t-${t0})/0.3)'`;
-    });
+    const t0 = +(dClip - (ep.texto_segundos ?? 3.5)).toFixed(2), fs_ = 0.07;
+    dosLineas(ep.texto_final).forEach((l, i) => { finalTxt += ',' + textoDraw(l, { tam: fs_, y: `h*0.78+${i * Math.round(ANCHO * fs_ * 1.25)}`, ini: t0, fin: +(dClip + 1).toFixed(2) }); });
   }
-  v += `,fade=t=out:st=${(dur - 0.6).toFixed(2)}:d=0.6[cv]`;
-  const a = `[1:a]aresample=44100,aformat=channel_layouts=stereo,afade=t=out:st=${(dur - 1.2).toFixed(2)}:d=1.2[ca]`;
-  const tmp = salida + '.tmp.mp4';
-  ffmpeg(['-i', video, '-ss', String(desde), '-t', dur.toFixed(2), '-i', clip, '-filter_complex',
-    `${v};${a};[0:v]setsar=1[mv];[0:a]aresample=44100,aformat=channel_layouts=stereo[ma];[mv][ma][cv][ca]concat=n=2:v=1:a=1[ov][oa]`,
-    '-map', '[ov]', '-map', '[oa]', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp]);
-  fs.renameSync(tmp, salida);
+  const zIn = 0.5, zOut = 0.9;
+  const v = [
+    // video animado: corta en C y hace un zoom rápido justo antes
+    `[0:v]trim=end=${(V0 + X).toFixed(3)},setpts=PTS-STARTPTS,fps=${FPS},zoompan=z='1+0.14*pow(max(0,(in_time-${(C - zIn).toFixed(3)})/${zIn}),2)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${ANCHO}x${ALTO}:fps=${FPS},setsar=1,format=yuv420p[mv]`,
+    // clip real: fondo desenfocado, entra con zoom que se abre
+    `[1:v]split[c1][c2];[c1]scale=${ANCHO}:${ALTO}:force_original_aspect_ratio=increase,crop=${ANCHO}:${ALTO},gblur=sigma=40,eq=brightness=-0.14[fondo];` +
+    `[c2]scale=${ANCHO}:-2[fr];[fondo][fr]overlay=0:(H-h)/2,fps=${FPS},zoompan=z='1+0.18*pow(max(0,1-in_time/${zOut}),2)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${ANCHO}x${ALTO}:fps=${FPS},setsar=1,format=yuv420p` +
+    `${titulos}${finalTxt},fade=t=out:st=${(dClip - 0.6).toFixed(2)}:d=0.6[cv]`,
+    `[mv][cv]xfade=transition=fadewhite:duration=${X}:offset=${V0.toFixed(3)}[ov]`,
+  ];
+  // audio: voces + música (se apaga antes del golpe) + subida/golpe + canción del clip
+  const ent = ['-i', videoMudo, '-ss', String(desde), '-t', dClip.toFixed(2), '-i', clip];
+  const a = []; let n = 2; const mezcla = [];
+  clips.forEach((c, i) => {
+    ent.push('-i', c.wav); const ms = Math.round(c.en * 1000), g = (-17 - volumenMedio(c.wav)).toFixed(1);
+    a.push(`[${n}:a]volume=${g}dB,aresample=44100,aformat=channel_layouts=stereo,adelay=${ms}|${ms}[v${i}]`); mezcla.push(`[v${i}]`); n++;
+  });
+  if (conMusica && musicaActual) {
+    ent.push('-i', musicaActual);
+    a.push(`[${n}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${volMusicaActual},afade=t=in:st=0:d=1,afade=t=out:st=${(C - 1.2).toFixed(2)}:d=1.15[mus]`);
+    mezcla.push('[mus]'); n++;
+  }
+  const imp = path.join(TMP, 'impacto.wav');
+  if (!fs.existsSync(imp)) spawnSync('python3', ['-I', path.join(raiz, 'musica', 'impacto.py'), imp]);
+  ent.push('-i', imp); const msI = Math.round((C - 1.2) * 1000);
+  a.push(`[${n}:a]aresample=44100,volume=${ep.volumen_golpe ?? 0.55},adelay=${msI}|${msI}[imp]`); mezcla.push('[imp]'); n++;
+  const msC = Math.round(V0 * 1000), bajo = ep.volumen_bajo ?? 0.32, tSube = Math.max(0, tFinVoz - V0 + 0.15);
+  a.push(`[1:a]aresample=44100,aformat=channel_layouts=stereo,volume='if(lt(t,${tSube.toFixed(2)}),${bajo},min(1,${bajo}+(t-${tSube.toFixed(2)})/0.7*(1-${bajo})))':eval=frame,` +
+    `afade=t=in:st=0:d=0.2,afade=t=out:st=${(dClip - 1.2).toFixed(2)}:d=1.2,adelay=${msC}|${msC}[can]`); mezcla.push('[can]');
+  a.push(`${mezcla.join('')}amix=inputs=${mezcla.length}:normalize=0,apad=whole_dur=${total.toFixed(2)},alimiter=limit=0.95[oa]`);
+  ffmpeg([...ent, '-filter_complex', [...v, ...a].join(';'), '-map', '[ov]', '-map', '[oa]', '-t', total.toFixed(2),
+    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', salida]);
 }
 (async () => {
   const original = JSON.parse(fs.readFileSync(path.join(raiz, guion), 'utf8'));
@@ -267,7 +314,8 @@ function agregarEpilogo(video, ep, salida) {
     mezclar(videoMudo, clips, dur, false, salida);
   }
   if (datos.epilogo) {
-    for (const f of [salida, path.join(SAL, `${nombre}-solo-voces.mp4`)]) if (fs.existsSync(f)) agregarEpilogo(f, datos.epilogo, f);
+    finalConEpilogo(videoMudo, clips, datos, !!musicaActual, salida);
+    if (fs.existsSync(path.join(SAL, `${nombre}-solo-voces.mp4`))) finalConEpilogo(videoMudo, clips, datos, false, path.join(SAL, `${nombre}-solo-voces.mp4`));
   }
   console.log(`\rListo: ${salida}`);
   if (musica) {

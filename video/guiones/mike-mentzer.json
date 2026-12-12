@@ -590,6 +590,21 @@
   "epilogo": {
     "archivo": "clips/mike-mentzer-edit.mov",
     "texto_final": "¿De quién hacemos la próxima historia?",
-    "desde": 11.7
+    "desde": 8.5,
+    "titulos": [
+      {
+        "texto": "MIKE MENTZER",
+        "palabra": "mike",
+        "tam": 0.115,
+        "y": 0.12
+      },
+      {
+        "texto": "CREADOR DEL HEAVY DUTY",
+        "palabra": "creador",
+        "tam": 0.052,
+        "color": "0xffd34d",
+        "y": 0.205
+      }
+    ]
   }
 }
