@@ -14,6 +14,10 @@
   #sub span.ya { color: #fff; }
   #sub span.ahora { color: #ffd34d; }
   #sub span.luego { color: rgba(255,255,255,.92); }
+  #titulo { position: absolute; left: 4%; right: 4%; top: 4.2%; text-align: center; color: #fff; font-weight: 900; font-size: 6.6vw; line-height: 1.12;
+             paint-order: stroke fill; -webkit-text-stroke: 1vw #000; text-shadow: 0 0.5vw 1.4vw rgba(0,0,0,.7); display: none; }
+  #titulo small { display: block; font-size: 3.8vw; color: #ffd34d; margin-top: 1vw; -webkit-text-stroke: 0.7vw #000; }
+  .con-titulo #cartel { top: 18% !important; }
   #cartel { position: absolute; left: 0; right: 0; top: 9%; text-align: center; color: #fff; font-weight: 800; font-size: 8vw;
             letter-spacing: .02em; text-shadow: 0 0.4vw 1.6vw rgba(0,0,0,.75); opacity: 0; }
   #cartel small { display: block; font-size: 3.6vw; font-weight: 600; opacity: .9; margin-top: 1vw; }
@@ -33,6 +37,7 @@
 <div id="marco">
   <canvas id="lienzo"></canvas>
   <div id="vineta"></div>
+  <div id="titulo"></div>
   <div id="cartel"></div>
   <div id="sub"></div>
   <div id="flash"></div>
@@ -51,6 +56,11 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 const params = new URLSearchParams(location.search);
 const MODO_RENDER = params.has('render');
 const guion = await (await fetch(params.get('guion') || 'guiones/david-laid.json')).json();
+if (guion.titulo_fijo) {
+  const tf = document.getElementById('titulo');
+  tf.innerHTML = guion.titulo_fijo.texto + (guion.titulo_fijo.sub ? `<small>${guion.titulo_fijo.sub}</small>` : '');
+  tf.style.display = 'block'; document.getElementById('marco').classList.add('con-titulo');
+}
 
 // ---------------- utilidades ----------------
 function azar(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }

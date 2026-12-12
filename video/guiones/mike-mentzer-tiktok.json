@@ -1,0 +1,434 @@
+{
+  "motor": "cubo",
+  "titulo": "Mike Mentzer (TikTok)",
+  "musica_original": true,
+  "volumen_musica": 0.32,
+  "personajes": {
+    "mike": {
+      "piel": "#e6b38c",
+      "pelo": "#1e140e",
+      "peinado": "corto",
+      "bigote": true,
+      "camisa": "#7a3b2e",
+      "pantalon": "#3a3226",
+      "ojos": "#4a3220"
+    },
+    "rival": {
+      "piel": "#e9be98",
+      "pelo": "#5a3a22",
+      "peinado": "corto",
+      "camisa": "#2e4a7a",
+      "pantalon": "#2a2a32",
+      "escala": 1.06
+    },
+    "chico1": {
+      "piel": "#d9a070",
+      "pelo": "#1c1410",
+      "peinado": "corto",
+      "camisa": "#c0392b",
+      "pantalon": "#2b3a5c",
+      "escala": 1.05
+    },
+    "chico2": {
+      "piel": "#f0c8a0",
+      "pelo": "#c9963a",
+      "peinado": "rapado",
+      "camisa": "#27ae60",
+      "pantalon": "#3a3a46"
+    }
+  },
+  "voces": {
+    "narrador": {
+      "eleven": "nPczCjzI2devNBz1zQrb",
+      "velocidad": 1.1,
+      "estabilidad": 0.45,
+      "estilo": 0.4
+    },
+    "mike": {
+      "eleven": "onwK4e9ZLuTAKqWW03F9",
+      "estabilidad": 0.5,
+      "estilo": 0.35,
+      "velocidad": 1.05
+    },
+    "chico1": {
+      "eleven": "bIHbv24MWmeRgasZH58o",
+      "estilo": 0.5
+    }
+  },
+  "lugares": {
+    "pieza": {
+      "tipo": "pieza",
+      "cielo": "#9fb8d2",
+      "personajes": {
+        "mike": {
+          "x": 0,
+          "z": -1.0,
+          "rotY": 3.14159,
+          "pose": "computador"
+        }
+      }
+    },
+    "gym": {
+      "tipo": "gimnasio",
+      "cielo": "#26262b",
+      "letrero": "HEAVY DUTY",
+      "personajes": {
+        "mike": {
+          "x": -0.6,
+          "z": 0.4,
+          "pose": "curl"
+        },
+        "chico1": {
+          "x": 1.0,
+          "z": -0.3,
+          "rotY": -0.5
+        },
+        "chico2": {
+          "x": 2.0,
+          "z": -0.9,
+          "rotY": -0.6
+        }
+      }
+    },
+    "universo": {
+      "tipo": "escenario",
+      "cielo": "#100c16",
+      "texto": "MR. UNIVERSO",
+      "personajes": {
+        "mike": {
+          "x": 0,
+          "z": -1.0,
+          "pose": "biceps"
+        }
+      }
+    },
+    "olympia": {
+      "tipo": "escenario",
+      "cielo": "#0c0c16",
+      "texto": "OLYMPIA",
+      "colorTexto": "#e8e8f0",
+      "personajes": {
+        "mike": {
+          "x": -0.9,
+          "z": -1.0,
+          "pose": "biceps"
+        },
+        "rival": {
+          "x": 0.9,
+          "z": -1.0,
+          "pose": "biceps"
+        }
+      }
+    }
+  },
+  "epilogo": {
+    "archivo": "clips/mike-mentzer-edit.mov",
+    "texto_final": "¿De quién hacemos la próxima historia?",
+    "desde": 13.0,
+    "titulos": [
+      {
+        "texto": "MIKE MENTZER",
+        "palabra": "mike",
+        "tam": 0.115,
+        "y": 0.12
+      },
+      {
+        "texto": "CREADOR DEL HEAVY DUTY",
+        "palabra": "creador",
+        "tam": 0.052,
+        "color": "0xffd34d",
+        "y": 0.205
+      }
+    ]
+  },
+  "titulo_fijo": {
+    "texto": "EL ÚNICO CON PUNTAJE PERFECTO",
+    "sub": "La historia de Mike Mentzer"
+  },
+  "escenas": [
+    {
+      "dur": 1.8,
+      "lugar": "universo",
+      "plano": "general",
+      "texto": "Este hombre logró algo que nadie más ha logrado: una puntuación perfecta.",
+      "habla": "narrador",
+      "seccion": "intro",
+      "cartel": "300 / 300",
+      "flashes": true,
+      "caras": {
+        "mike": "orgulloso"
+      },
+      "musculo": {
+        "mike": 1
+      },
+      "sinPolera": {
+        "mike": true
+      },
+      "poses": {
+        "mike": "biceps"
+      },
+      "posiciones": {
+        "mike": [
+          0,
+          -1.0,
+          0
+        ]
+      }
+    },
+    {
+      "dur": 1.6,
+      "lugar": "universo",
+      "plano": "mike:medio",
+      "texto": "Pero el mundo del fisicoculturismo le dio la espalda.",
+      "habla": "narrador",
+      "caras": {
+        "mike": "triste"
+      }
+    },
+    {
+      "dur": 1.6,
+      "lugar": "gym",
+      "plano": "general",
+      "texto": "Mike Mentzer pensaba distinto a todos.",
+      "habla": "narrador",
+      "seccion": "lucha",
+      "flash": true,
+      "caras": {
+        "mike": "esfuerzo",
+        "chico1": "neutral",
+        "chico2": "neutral"
+      },
+      "poses": {
+        "mike": "curl"
+      },
+      "musculo": {
+        "mike": 0.6
+      },
+      "sinPolera": {
+        "mike": false
+      },
+      "posiciones": {
+        "mike": [
+          -0.6,
+          0.4,
+          0
+        ]
+      }
+    },
+    {
+      "dur": 1.6,
+      "lugar": "gym",
+      "plano": "chico1",
+      "texto": "¿Ya te vas? Si llevas veinte minutos.",
+      "habla": "chico1",
+      "caras": {
+        "chico1": "burla",
+        "chico2": "feliz"
+      }
+    },
+    {
+      "dur": 1.6,
+      "lugar": "gym",
+      "plano": "mike",
+      "texto": "No se trata de entrenar más. Se trata de entrenar más duro.",
+      "habla": "mike",
+      "caras": {
+        "mike": "determinado"
+      },
+      "poses": {
+        "mike": "parado"
+      },
+      "ocultar": [
+        "chico1",
+        "chico2"
+      ]
+    },
+    {
+      "dur": 1.6,
+      "lugar": "gym",
+      "plano": "mike:medio",
+      "texto": "Entrenamientos cortos y al límite. Lo llamó Heavy Duty.",
+      "habla": "narrador",
+      "caras": {
+        "mike": "esfuerzo"
+      },
+      "poses": {
+        "mike": "curl"
+      },
+      "musculo": {
+        "mike": 0.8
+      },
+      "ocultar": [
+        "chico1",
+        "chico2"
+      ]
+    },
+    {
+      "dur": 1.8,
+      "lugar": "universo",
+      "plano": "general",
+      "texto": "En 1978 ganó el Mister Universo con trescientos de trescientos.",
+      "habla": "narrador",
+      "seccion": "climax",
+      "flash": true,
+      "cartel": "ACAPULCO|1978",
+      "flashes": true,
+      "caras": {
+        "mike": "feliz"
+      },
+      "musculo": {
+        "mike": 1
+      },
+      "sinPolera": {
+        "mike": true
+      },
+      "poses": {
+        "mike": "biceps"
+      },
+      "posiciones": {
+        "mike": [
+          0,
+          -1.0,
+          0
+        ]
+      }
+    },
+    {
+      "dur": 1.8,
+      "lugar": "olympia",
+      "plano": "dos",
+      "texto": "Pero en el Olympia de 1980, el resultado fue polémico… y quedó lejos del primer lugar.",
+      "habla": "narrador",
+      "cartel": "1980",
+      "caras": {
+        "mike": "triste",
+        "rival": "feliz"
+      },
+      "musculo": {
+        "mike": 1,
+        "rival": 1
+      },
+      "sinPolera": {
+        "mike": true,
+        "rival": true
+      },
+      "posiciones": {
+        "mike": [
+          -0.9,
+          -1.0,
+          0
+        ]
+      }
+    },
+    {
+      "dur": 1.6,
+      "lugar": "olympia",
+      "plano": "mike",
+      "texto": "Nunca volvió a competir.",
+      "habla": "narrador",
+      "seccion": "triste",
+      "caras": {
+        "mike": "lagrimas"
+      }
+    },
+    {
+      "dur": 2.0,
+      "lugar": "gym",
+      "plano": "dos",
+      "texto": "Pero sus ideas ganaron: Dorian Yates entrenó con sus métodos… y ganó seis Mister Olympia.",
+      "habla": "narrador",
+      "seccion": "lucha",
+      "flash": true,
+      "caras": {
+        "mike": "orgulloso",
+        "chico2": "esfuerzo"
+      },
+      "poses": {
+        "mike": "senalar",
+        "chico2": "curl"
+      },
+      "ocultar": [
+        "chico1"
+      ],
+      "sinPolera": {
+        "mike": false
+      },
+      "posiciones": {
+        "mike": [
+          -0.9,
+          0.4,
+          0.5
+        ],
+        "chico2": [
+          0.8,
+          0.0,
+          -0.5
+        ]
+      }
+    },
+    {
+      "dur": 1.8,
+      "lugar": "pieza",
+      "plano": "pantalla",
+      "texto": "Hoy, millones de jóvenes escuchan sus palabras.",
+      "habla": "narrador",
+      "seccion": "final",
+      "pantalla": {
+        "titulo": "Mike Mentzer — Heavy Duty",
+        "vistas_desde": 800000,
+        "vistas_hasta": 6400000
+      }
+    },
+    {
+      "dur": 1.6,
+      "lugar": "gym",
+      "plano": "mike",
+      "texto": "No entrenes más. Entrena mejor.",
+      "habla": "mike",
+      "caras": {
+        "mike": "determinado"
+      },
+      "sinPolera": {
+        "mike": true
+      },
+      "ocultar": [
+        "chico1",
+        "chico2"
+      ],
+      "posiciones": {
+        "mike": [
+          -0.6,
+          0.4,
+          0
+        ]
+      }
+    },
+    {
+      "dur": 3.0,
+      "lugar": "universo",
+      "plano": "mike:medio",
+      "texto": "Él era Mike Mentzer… creador del Heavy Duty.",
+      "habla": "narrador",
+      "flashes": true,
+      "caras": {
+        "mike": "orgulloso"
+      },
+      "musculo": {
+        "mike": 1
+      },
+      "sinPolera": {
+        "mike": true
+      },
+      "poses": {
+        "mike": "biceps"
+      },
+      "posiciones": {
+        "mike": [
+          0,
+          -1.0,
+          0
+        ]
+      }
+    }
+  ]
+}
