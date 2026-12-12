@@ -560,10 +560,10 @@
       }
     },
     {
-      "dur": 2.8,
+      "dur": 3.2,
       "lugar": "universo",
       "plano": "mike:medio",
-      "texto": "Él era… Mike Mentzer.",
+      "texto": "Él era Mike Mentzer… creador del Heavy Duty.",
       "habla": "narrador",
       "flashes": true,
       "caras": {
