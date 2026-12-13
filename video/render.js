@@ -157,7 +157,7 @@ function mezclar(video, clips, dur, conMusica, salida) {
     const sinVoz = quitarVocesMusica ? 'pan=stereo|c0=c0-c1|c1=c1-c0,volume=9dB,' : '';
     fil.push(`[${m}:a]aresample=44100,aformat=channel_layouts=stereo,${sinVoz}volume=${volMusicaActual},afade=t=in:st=0:d=1,afade=t=out:st=${Math.max(0, dur - 2.5).toFixed(2)}:d=2.5,apad=whole_dur=${dur.toFixed(2)}[mus]`);
     if (voces) {
-      fil.push(`[voces]asplit=2[vz1][vz2]`, `[mus][vz1]sidechaincompress=threshold=0.04:ratio=5:attack=30:release=400[musb]`, `[musb][vz2]amix=inputs=2:normalize=0,alimiter=limit=0.95[out]`);
+      fil.push(`[voces]asplit=2[vz1][vz2]`, `[mus][vz1]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=250[musb]`, `[musb][vz2]amix=inputs=2:normalize=0,alimiter=limit=0.95[out]`);
     } else fil.push(`[mus]anull[out]`);
     final = '[out]';
   } else if (voces) { fil.push(`[voces]alimiter=limit=0.95[out]`); final = '[out]'; }

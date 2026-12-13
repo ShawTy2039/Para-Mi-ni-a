@@ -2,7 +2,7 @@
   "motor": "cubo",
   "titulo": "La historia de Kevin Levrone",
   "musica_original": true,
-  "volumen_musica": 0.32,
+  "volumen_musica": 0.5,
   "personajes": {
     "kevin": {
       "piel": "#8a5a3c",
