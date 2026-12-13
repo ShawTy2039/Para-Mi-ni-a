@@ -1,0 +1,455 @@
+{
+  "motor": "cubo",
+  "titulo": "La historia de Kevin Levrone",
+  "musica_original": true,
+  "volumen_musica": 0.32,
+  "personajes": {
+    "kevin": {
+      "piel": "#8a5a3c",
+      "pelo": "#1a120c",
+      "peinado": "rapado",
+      "camisa": "#2c3e66",
+      "pantalon": "#2a2a32",
+      "ojos": "#3a2418"
+    },
+    "rival": {
+      "piel": "#5e3e2a",
+      "pelo": "#140e0a",
+      "peinado": "rapado",
+      "camisa": "#7a2e2e",
+      "pantalon": "#2a2a32",
+      "escala": 1.1
+    },
+    "primo": {
+      "piel": "#7a4e32",
+      "pelo": "#140e0a",
+      "peinado": "corto",
+      "camisa": "#4b5a3a",
+      "pantalon": "#3a3a2a",
+      "escala": 1.04
+    }
+  },
+  "voces": {
+    "narrador": {
+      "eleven": "nPczCjzI2devNBz1zQrb",
+      "velocidad": 1.08,
+      "estabilidad": 0.45,
+      "estilo": 0.4
+    },
+    "primo": {
+      "eleven": "bIHbv24MWmeRgasZH58o",
+      "estilo": 0.45
+    },
+    "kevin": {
+      "eleven": "TX3LPaxmHKxFdv7VOQHJ",
+      "estilo": 0.4
+    }
+  },
+  "lugares": {
+    "pieza": {
+      "tipo": "pieza",
+      "cielo": "#9fb8d2",
+      "personajes": {
+        "kevin": {
+          "x": 0,
+          "z": -1.0,
+          "rotY": 3.14159,
+          "pose": "computador"
+        }
+      }
+    },
+    "gym": {
+      "tipo": "gimnasio",
+      "cielo": "#26262b",
+      "letrero": "NO TE RINDAS",
+      "personajes": {
+        "kevin": {
+          "x": -0.6,
+          "z": 0.4,
+          "pose": "curl"
+        },
+        "primo": {
+          "x": 1.0,
+          "z": -0.3,
+          "rotY": -0.5
+        }
+      }
+    },
+    "nacional": {
+      "tipo": "escenario",
+      "cielo": "#100c16",
+      "texto": "NACIONALES",
+      "personajes": {
+        "kevin": {
+          "x": 0,
+          "z": -1.0,
+          "pose": "biceps"
+        }
+      }
+    },
+    "olympia": {
+      "tipo": "escenario",
+      "cielo": "#0c0c16",
+      "texto": "OLYMPIA",
+      "colorTexto": "#e8e8f0",
+      "personajes": {
+        "kevin": {
+          "x": -0.9,
+          "z": -1.0,
+          "pose": "biceps"
+        },
+        "rival": {
+          "x": 0.9,
+          "z": -1.0,
+          "pose": "biceps"
+        }
+      }
+    }
+  },
+  "escenas": [
+    {
+      "dur": 1.8,
+      "lugar": "olympia",
+      "plano": "dos",
+      "texto": "Quedó segundo en el Mister Olympia… una y otra vez.",
+      "habla": "narrador",
+      "seccion": "intro",
+      "cartel": "2° LUGAR",
+      "flashes": true,
+      "caras": {
+        "kevin": "triste",
+        "rival": "feliz"
+      },
+      "musculo": {
+        "kevin": 1,
+        "rival": 1
+      },
+      "sinPolera": {
+        "kevin": true,
+        "rival": true
+      },
+      "posiciones": {
+        "kevin": [
+          -0.9,
+          -1.0,
+          0
+        ]
+      }
+    },
+    {
+      "dur": 1.6,
+      "lugar": "olympia",
+      "plano": "kevin",
+      "texto": "Muchos dicen que fue el mejor que nunca ganó.",
+      "habla": "narrador",
+      "caras": {
+        "kevin": "determinado"
+      }
+    },
+    {
+      "dur": 1.8,
+      "lugar": "pieza",
+      "plano": "general",
+      "texto": "Kevin Levrone creció en Baltimore. Siendo joven, perdió a sus padres por el cáncer.",
+      "habla": "narrador",
+      "seccion": "triste",
+      "transicion": "fundido",
+      "cartel": "BALTIMORE|MARYLAND",
+      "recuerdo": true,
+      "caras": {
+        "kevin": "triste"
+      },
+      "musculo": {
+        "kevin": 0.1
+      },
+      "sinPolera": {
+        "kevin": false
+      },
+      "poses": {
+        "kevin": "computador"
+      },
+      "posiciones": {
+        "kevin": [
+          0,
+          -1.0,
+          3.14159
+        ]
+      }
+    },
+    {
+      "dur": 1.6,
+      "lugar": "pieza",
+      "plano": "kevin",
+      "texto": "El gimnasio se volvió su refugio.",
+      "habla": "narrador",
+      "recuerdo": true,
+      "caras": {
+        "kevin": "lagrimas"
+      },
+      "angulo": 1.25
+    },
+    {
+      "dur": 1.6,
+      "lugar": "gym",
+      "plano": "primo",
+      "texto": "Si de verdad quieres esto, tómatelo en serio.",
+      "habla": "primo",
+      "seccion": "lucha",
+      "transicion": "fundido",
+      "caras": {
+        "primo": "determinado",
+        "kevin": "neutral"
+      },
+      "musculo": {
+        "kevin": 0.3
+      },
+      "poses": {
+        "kevin": "parado"
+      },
+      "posiciones": {
+        "kevin": [
+          -0.6,
+          0.4,
+          0
+        ]
+      }
+    },
+    {
+      "dur": 1.6,
+      "lugar": "gym",
+      "plano": "kevin:medio",
+      "texto": "Y se lo tomó muy en serio.",
+      "habla": "narrador",
+      "caras": {
+        "kevin": "esfuerzo"
+      },
+      "poses": {
+        "kevin": "curl"
+      },
+      "musculo": {
+        "kevin": 0.5
+      },
+      "ocultar": [
+        "primo"
+      ]
+    },
+    {
+      "dur": 1.6,
+      "lugar": "gym",
+      "plano": "kevin:cuerpo",
+      "seccion": "subida",
+      "caras": {
+        "kevin": "esfuerzo"
+      },
+      "poses": {
+        "kevin": "biceps"
+      },
+      "musculo": {
+        "kevin": 0.75
+      },
+      "sinPolera": {
+        "kevin": true
+      },
+      "posiciones": {
+        "kevin": [
+          -0.6,
+          0.4,
+          0
+        ]
+      },
+      "ocultar": [
+        "primo"
+      ]
+    },
+    {
+      "dur": 1.8,
+      "lugar": "nacional",
+      "plano": "general",
+      "texto": "En 1991 ganó el campeonato nacional y se hizo profesional.",
+      "habla": "narrador",
+      "cartel": "1991",
+      "flashes": true,
+      "caras": {
+        "kevin": "feliz"
+      },
+      "musculo": {
+        "kevin": 0.9
+      },
+      "sinPolera": {
+        "kevin": true
+      },
+      "poses": {
+        "kevin": "biceps"
+      },
+      "posiciones": {
+        "kevin": [
+          0,
+          -1.0,
+          0
+        ]
+      }
+    },
+    {
+      "dur": 1.6,
+      "lugar": "nacional",
+      "plano": "kevin:medio",
+      "texto": "Lo llamaban la Máquina Muscular de Maryland.",
+      "habla": "narrador",
+      "caras": {
+        "kevin": "orgulloso"
+      }
+    },
+    {
+      "dur": 1.8,
+      "lugar": "olympia",
+      "plano": "general",
+      "texto": "Llegó a la cima del Olympia… pero siempre había alguien delante.",
+      "habla": "narrador",
+      "seccion": "climax",
+      "cartel": "SIGUE PARA VER CÓMO TERMINA",
+      "flashes": true,
+      "caras": {
+        "kevin": "determinado",
+        "rival": "orgulloso"
+      },
+      "musculo": {
+        "kevin": 1,
+        "rival": 1
+      },
+      "sinPolera": {
+        "kevin": true,
+        "rival": true
+      },
+      "posiciones": {
+        "kevin": [
+          -0.9,
+          -1.0,
+          0
+        ]
+      }
+    },
+    {
+      "dur": 1.8,
+      "lugar": "olympia",
+      "plano": "dos",
+      "texto": "En 2000 y en 2002 quedó segundo, detrás de Ronnie Coleman.",
+      "habla": "narrador",
+      "cartel": "2000 · 2002",
+      "caras": {
+        "kevin": "triste",
+        "rival": "feliz"
+      }
+    },
+    {
+      "dur": 1.6,
+      "lugar": "olympia",
+      "plano": "kevin",
+      "texto": "Nunca ganó el Olympia.",
+      "habla": "narrador",
+      "seccion": "triste",
+      "caras": {
+        "kevin": "lagrimas"
+      }
+    },
+    {
+      "dur": 1.6,
+      "lugar": "pieza",
+      "plano": "kevin",
+      "texto": "Y se alejó del escenario por trece años.",
+      "habla": "narrador",
+      "transicion": "fundido",
+      "caras": {
+        "kevin": "pensativo"
+      },
+      "poses": {
+        "kevin": "pensativo"
+      },
+      "musculo": {
+        "kevin": 0.8
+      },
+      "sinPolera": {
+        "kevin": false
+      },
+      "posiciones": {
+        "kevin": [
+          0,
+          -1.0,
+          3.14159
+        ]
+      },
+      "angulo": 1.25
+    },
+    {
+      "dur": 1.8,
+      "lugar": "olympia",
+      "plano": "general",
+      "texto": "Pero en 2016, con más de cincuenta años, volvió a subir al escenario.",
+      "habla": "narrador",
+      "seccion": "final",
+      "transicion": "fundido",
+      "cartel": "2016",
+      "flashes": true,
+      "caras": {
+        "kevin": "orgulloso"
+      },
+      "musculo": {
+        "kevin": 0.95
+      },
+      "sinPolera": {
+        "kevin": true
+      },
+      "poses": {
+        "kevin": "biceps"
+      },
+      "posiciones": {
+        "kevin": [
+          0,
+          -1.0,
+          0
+        ]
+      },
+      "ocultar": [
+        "rival"
+      ]
+    },
+    {
+      "dur": 1.6,
+      "lugar": "olympia",
+      "plano": "kevin",
+      "texto": "Nunca es tarde para volver.",
+      "habla": "kevin",
+      "caras": {
+        "kevin": "feliz"
+      },
+      "ocultar": [
+        "rival"
+      ]
+    },
+    {
+      "dur": 2.6,
+      "lugar": "olympia",
+      "plano": "kevin:medio",
+      "texto": "Él era Kevin Levrone… el rey sin corona.",
+      "habla": "narrador",
+      "flashes": true,
+      "caras": {
+        "kevin": "orgulloso"
+      },
+      "ocultar": [
+        "rival"
+      ]
+    },
+    {
+      "dur": 2.6,
+      "lugar": "olympia",
+      "plano": "general",
+      "texto": "¿De quién hacemos la próxima historia?",
+      "caras": {
+        "kevin": "feliz"
+      },
+      "ocultar": [
+        "rival"
+      ]
+    }
+  ]
+}
