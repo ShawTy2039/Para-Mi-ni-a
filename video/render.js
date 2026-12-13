@@ -63,7 +63,7 @@ function generarVozEleven(texto, cfg, ritmo) {
   const ajustes = { stability: cfg.estabilidad ?? 0.5, similarity_boost: 0.75, style: cfg.estilo ?? 0.3, speed: +velocidad };
   const clave = crypto.createHash('md5').update(['eleven2', texto, cfg.eleven, JSON.stringify(ajustes)].join('|')).digest('hex').slice(0, 12);
   const wav = path.join(CACHE, clave + '.wav'), info = path.join(CACHE, clave + '.json');
-  if (fs.existsSync(wav) && fs.existsSync(info)) return wav;
+  if (fs.existsSync(wav) && fs.existsSync(info)) return comprimirPausas(wav, info);
   const resp = path.join(CACHE, clave + '-resp.json');
   const cuerpo = JSON.stringify({ text: texto, model_id: cfg.modelo_eleven || 'eleven_multilingual_v2', voice_settings: ajustes });
   const r = spawnSync('curl', ['-sS', '-o', resp, '-w', '%{http_code}', '-X', 'POST',
@@ -85,6 +85,32 @@ function generarVozEleven(texto, cfg, ritmo) {
   const ini = Math.max(0, palabras[0].t0 - 0.04), fin = palabras[palabras.length - 1].t1 + 0.18;
   spawnSync('ffmpeg', ['-v', 'error', '-y', '-ss', ini.toFixed(3), '-t', (fin - ini).toFixed(3), '-i', mp3, '-ac', '1', '-ar', '44100', wav]);
   fs.writeFileSync(info, JSON.stringify(palabras.map(p => [+(p.t0 - ini).toFixed(3), +(p.t1 - ini).toFixed(3), p.w])));
+  return comprimirPausas(wav, info);
+}
+// ElevenLabs a veces deja silencios largos a mitad de frase: los acorta
+// (0,3 s entre palabras; 0,55 s tras puntuación). Idempotente.
+function comprimirPausas(wav, info) {
+  const pal = JSON.parse(fs.readFileSync(info, 'utf8'));
+  const tramos = []; let a = 0, corr = 0, cambio = false; const nuevas = [];
+  pal.forEach((w, i) => {
+    if (i > 0) {
+      const prev = pal[i - 1], hueco = w[0] - prev[1];
+      const max = /[.,;:…!?]$/.test(prev[2]) ? 0.55 : 0.3;
+      if (hueco > max + 0.05) {
+        const corte = prev[1] + max / 2;
+        tramos.push([a, corte]); a = w[0] - max / 2; corr += hueco - max; cambio = true;
+      }
+    }
+    nuevas.push([+(w[0] - corr).toFixed(3), +(w[1] - corr).toFixed(3), w[2]]);
+  });
+  if (!cambio) return wav;
+  tramos.push([a, null]);
+  const f = tramos.map(([x, y], i) => `[0:a]atrim=start=${x.toFixed(3)}${y != null ? ':end=' + y.toFixed(3) : ''},asetpts=PTS-STARTPTS[t${i}]`).join(';')
+    + ';' + tramos.map((_, i) => `[t${i}]`).join('') + `concat=n=${tramos.length}:v=0:a=1[o]`;
+  const tmp = wav.replace('.wav', '-p.wav');
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', wav, '-filter_complex', f, '-map', '[o]', tmp]);
+  if (r.status !== 0) return wav;
+  fs.renameSync(tmp, wav); fs.writeFileSync(info, JSON.stringify(nuevas));
   return wav;
 }
 function generarVoz(texto, cfg, ritmo) {
