@@ -295,7 +295,7 @@
       "dur": 1.6,
       "lugar": "nacional",
       "plano": "kevin:medio",
-      "texto": "Lo llamaban la Máquina Muscular de Maryland.",
+      "texto": "Lo llamaban \"The Maryland Muscle Machine\".",
       "habla": "narrador",
       "caras": {
         "kevin": "orgulloso"
@@ -434,7 +434,7 @@
       "dur": 2.6,
       "lugar": "olympia",
       "plano": "kevin:medio",
-      "texto": "Él era Kevin Levrone… el rey sin corona.",
+      "texto": "Él era Kevin Levrone… The Muscle Machine.",
       "habla": "narrador",
       "flashes": true,
       "caras": {
@@ -442,11 +442,7 @@
       },
       "ocultar": [
         "rival"
-      ],
-      "golpe": "Kevin",
-      "cartel": "KEVIN LEVRONE|EL REY SIN CORONA",
-      "cartel_en_golpe": true,
-      "cartel_dorado": true
+      ]
     },
     {
       "dur": 2.6,
@@ -461,5 +457,25 @@
       ]
     }
   ],
-  "epico": true
+  "epico": true,
+  "epilogo": {
+    "archivo": "clips/kevin-levrone-edit.mp4",
+    "desde": 0,
+    "texto_final": "¿De quién hacemos la próxima historia?",
+    "titulos": [
+      {
+        "texto": "KEVIN LEVRONE",
+        "palabra": "kevin",
+        "tam": 0.105,
+        "y": 0.12
+      },
+      {
+        "texto": "THE MUSCLE MACHINE",
+        "palabra": "muscle",
+        "tam": 0.06,
+        "color": "0xffd34d",
+        "y": 0.2
+      }
+    ]
+  }
 }
