@@ -149,6 +149,13 @@ function procesarVoces(datos) {
       if (fs.existsSync(info)) e.voz.palabras = JSON.parse(fs.readFileSync(info, 'utf8'));
       clips.push({ wav, en: t + VOZ_INICIO });
     }
+    if (e.golpe === true) e.golpeT = 0;
+    else if (typeof e.golpe === 'string') {
+      const lim = x => x.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+      const w = (e.voz && e.voz.palabras || []).find(p => lim(p[2]) === lim(e.golpe));
+      e.golpeT = w ? +(e.voz.inicio + w[0]).toFixed(3) : 0;
+    }
+    if (e.cartel_en_golpe && e.golpeT != null) e.cartelT = e.golpeT;
     t += e.dur;
   }
   return { datos, clips, total: t };
@@ -318,7 +325,9 @@ function finalConEpilogo(videoMudo, clips, datos, conMusica, salida) {
     let t = 0; const secciones = [];
     for (const e of datos.escenas) { if (e.seccion) secciones.push([e.seccion, +t.toFixed(2)]); t += e.dur; }
     const plan = path.join(TMP, nombre + '-musica.json'), wavM = path.join(TMP, nombre + '-musica.wav');
-    fs.writeFileSync(plan, JSON.stringify({ dur, secciones: secciones.length ? secciones : [['intro', 0]] }));
+    const golpes = [], cortes = []; let tt = 0;
+    for (const e of datos.escenas) { if (e.golpeT != null) golpes.push(+(tt + e.golpeT).toFixed(3)); if (tt > 0) cortes.push(+tt.toFixed(3)); tt += e.dur; }
+    fs.writeFileSync(plan, JSON.stringify({ dur, secciones: secciones.length ? secciones : [['intro', 0]], estilo: datos.epico ? 'epico' : undefined, golpes, cortes }));
     const r = spawnSync('python3', ['-I', path.join(raiz, 'musica', 'generar.py'), plan, wavM], { stdio: 'inherit' });
     if (r.status !== 0) throw new Error('No se pudo generar la música');
     musicaActual = wavM; volMusicaActual = datos.volumen_musica ?? 0.32; musicaDesdeActual = 0;
